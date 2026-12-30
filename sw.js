@@ -1,5 +1,7 @@
-const CACHE_NAME = 'noctune-studio-v62';
-const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE_NAME = 'noctune-studio-v63';
+const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png',
+  './demo/demo-cover.jpg',
+  './demo/demo.lrc'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
