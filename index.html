@@ -11001,6 +11001,188 @@ body.perf-soft.glass-morphing #lgSweepOverlay {
     display: inline-flex !important;
   }
 }
+
+/* ===== V74: HIGH-CONTRAST SMART COLOR LOGIC (OBSIDIAN & LIQUID GLASS) ===== */
+/* Keep Art Stage toolbar always legible even over bright/gold album art */
+.art-stage-toolbar,
+body.liquid-glass .art-stage-toolbar {
+  background: rgba(10, 12, 20, 0.74) !important;
+  border-color: rgba(255, 255, 255, 0.20) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+.art-stage-toolbar .art-stage-btn,
+body.liquid-glass .art-stage-toolbar .art-stage-btn {
+  background: rgba(16, 20, 32, 0.78) !important;
+  border-color: rgba(255, 255, 255, 0.20) !important;
+  color: #f1f5f9 !important;
+  text-shadow: none !important;
+}
+.art-stage-toolbar .art-stage-btn:hover,
+body.liquid-glass .art-stage-toolbar .art-stage-btn:hover {
+  background: rgba(26, 32, 48, 0.90) !important;
+  border-color: rgba(255, 255, 255, 0.36) !important;
+  color: #ffffff !important;
+}
+.art-stage-toolbar .art-stage-btn.active,
+body.liquid-glass .art-stage-toolbar .art-stage-btn.active {
+  background: var(--dyn-accent, #edd074) !important;
+  border-color: rgba(255, 255, 255, 0.38) !important;
+  color: var(--dyn-on-accent, #101420) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 14px var(--dyn-glow, rgba(237, 208, 116, 0.32)), inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+  text-shadow: none !important;
+}
+
+/* Liquid Glass active pill contrast in header & scene switcher */
+body.liquid-glass .scene-switcher,
+body.liquid-glass .top-bar > .top-actions {
+  background: rgba(12, 15, 24, 0.62) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+body.liquid-glass .scene-switcher .scene-btn {
+  color: rgba(241, 245, 249, 0.90) !important;
+}
+body.liquid-glass .scene-switcher .scene-btn.active {
+  background: var(--dyn-accent, #edd074) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  color: var(--dyn-on-accent, #101420) !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+
+/* Lift overly dim secondary text across Obsidian cards for clear reading */
+:root {
+  --muted: #aab3c7;
+  --subtle: #94a0b8;
+}
+.preset-card .p-desc,
+.track-sub,
+.track-meta,
+.section-sub,
+.player-bar .np-sub,
+.player-bar .seek-row span {
+  color: rgba(214, 222, 238, 0.80);
+}
+.preset-card.active .p-desc,
+.preset-card.active .p-title {
+  text-shadow: none;
+}
+
+/* ===== V75: LARGE TABLET / iPAD PRO 13 / SURFACE PRO 10 TYPOGRAPHY BOOST (820px - 1180px) ===== */
+@media (min-width: 820px) and (max-width: 1180px) {
+  .top-actions .pill-btn,
+  .scene-btn {
+    font-size: 14px !important;
+    padding: 7px 14px !important;
+  }
+  .studio-tabs .tab-btn {
+    font-size: 15.5px !important;
+    padding: 12px 16px !important;
+  }
+  .reset-default-hero-btn {
+    font-size: 15.5px !important;
+    padding: 13px 18px !important;
+  }
+  .section-title {
+    font-size: 15.5px !important;
+  }
+  .section-sub {
+    font-size: 13.5px !important;
+  }
+  .pl-small-btn,
+  .pin-combo-btn {
+    font-size: 13.5px !important;
+    padding: 7px 13px !important;
+  }
+  .vibe-chip,
+  .genre-chip,
+  .amb-cat-btn {
+    font-size: 13.5px !important;
+    padding: 6px 12px !important;
+  }
+  .combo-chip,
+  .amb-preset-btn {
+    font-size: 14px !important;
+    padding: 9px 12px !important;
+    line-height: 1.3 !important;
+  }
+  .amb-swell-badge {
+    font-size: 12.5px !important;
+    padding: 4px 10px !important;
+  }
+  .preset-card {
+    padding: 13px 14px !important;
+  }
+  .preset-card .p-title {
+    font-size: 15.5px !important;
+  }
+  .preset-card .p-desc {
+    font-size: 13.5px !important;
+  }
+  .space-pill {
+    font-size: 14.5px !important;
+    padding: 11px 14px !important;
+  }
+  .eq-val,
+  .eq-freq {
+    font-size: 12.5px !important;
+  }
+  .tune-row {
+    grid-template-columns: minmax(156px, 210px) 1fr 56px !important;
+    gap: 12px !important;
+  }
+  .tune-label,
+  .tune-val {
+    font-size: 15px !important;
+  }
+  .mini-card-head {
+    font-size: 14.5px !important;
+  }
+  .mini-card button,
+  .mini-card label {
+    font-size: 13.5px !important;
+  }
+  .track-title {
+    font-size: 15.5px !important;
+  }
+  .track-sub,
+  .track-meta {
+    font-size: 13.5px !important;
+  }
+  .lyric-line {
+    font-size: 17.5px !important;
+    line-height: 1.55 !important;
+  }
+  .player-bar .np-title {
+    font-size: 16px !important;
+  }
+  .player-bar .np-sub {
+    font-size: 13.5px !important;
+  }
+  .player-bar .seek-row span,
+  #curTime,
+  #durTime {
+    font-size: 13.5px !important;
+  }
+}
+
+/* Slightly lift Tab 2 labels on smaller tablets too (600px - 819px, e.g. iPad Mini) without crowding */
+@media (min-width: 600px) and (max-width: 819px) {
+  .eq-val,
+  .eq-freq {
+    font-size: 11.5px !important;
+  }
+  .amb-cat-btn {
+    font-size: 12.5px !important;
+  }
+  .amb-preset-btn {
+    font-size: 13px !important;
+    padding: 8px 11px !important;
+  }
+  .amb-swell-badge {
+    font-size: 11.5px !important;
+  }
+}
 </style>
 
 </head>
@@ -13707,9 +13889,9 @@ function applyAccentPalette(r, g, b) {
   const sat = Math.min(0.74, Math.max(0.42, s));
   const lit = 0.66; // High readability on dark UI backgrounds
   const [ar, ag, ab] = hslToRgb(h, sat, lit);
-  const [tr, tg, tb] = hslToRgb(h, Math.min(0.72, sat), 0.78); // Crisp bright text tint for dark badges
+  const [tr, tg, tb] = hslToRgb(h, Math.min(0.68, sat), 0.84); // High-legibility text tint on dark UI
   const lum = relLuminance(ar, ag, ab);
-  const onAccent = lum >= 0.36 ? '#101420' : '#ffffff';
+  const onAccent = lum >= 0.30 ? '#101420' : '#ffffff';
 
   dynRGB = [ar, ag, ab];
   const root = document.documentElement.style;
@@ -14295,16 +14477,12 @@ async function handleFiles(fileList) {
     if (rawPend) {
       const pendArr = JSON.parse(rawPend);
       if (Array.isArray(pendArr) && pendArr.length) {
-        const byFile = new Map();
-        pendArr.forEach(m => {
-          if (m && m.fileName) byFile.set(m.fileName.toLowerCase(), m);
-          if (m && m.baseName) byFile.set('b:' + m.baseName.toLowerCase(), m);
-        });
         parsed.forEach(t => {
           if (!t || t.isDemo) return;
-          const m = byFile.get((t.fileName || '').toLowerCase()) || byFile.get('b:' + (t.baseName || '').toLowerCase());
+          const m = (typeof __v73MatchBackupEntry === 'function') ? __v73MatchBackupEntry(t, pendArr) : null;
           if (!m) return;
-          if ((!t.lyrics || !t.lyrics.length) && Array.isArray(m.lyrics) && m.lyrics.length) t.lyrics = m.lyrics;
+          const lyr = Array.isArray(m.lyrics) ? m.lyrics : (Array.isArray(m.lines) ? m.lines : null);
+          if ((!t.lyrics || !t.lyrics.length) && lyr && lyr.length) t.lyrics = lyr;
           if (!t.vibeProfile && m.vibeProfile) t.vibeProfile = m.vibeProfile;
           if (!t.genre && m.genre) t.genre = m.genre;
         });
@@ -21887,8 +22065,40 @@ animate();
     });
   });
 
+
+  function __v73MatchBackupEntry(t, arr) {
+    if (!t || !Array.isArray(arr) || !arr.length) return null;
+    const norm = (s) => {
+      const base = String(s || '').normalize('NFC').trim().toLowerCase();
+      return (typeof normalizeMatchKey === 'function') ? normalizeMatchKey(base) : base;
+    };
+    const fn = String(t.fileName || '').normalize('NFC').trim().toLowerCase();
+    const bn = String(t.baseName || '').normalize('NFC').trim().toLowerCase();
+    const ti = norm(t.title);
+    const ar = norm(t.artist);
+
+    if (fn) {
+      const hit = arr.find(m => m && String(m.fileName || '').normalize('NFC').trim().toLowerCase() === fn);
+      if (hit) return hit;
+    }
+    if (bn) {
+      const hit = arr.find(m => m && String(m.baseName || '').normalize('NFC').trim().toLowerCase() === bn);
+      if (hit) return hit;
+    }
+    if (ti && ar) {
+      const hit = arr.find(m => m && norm(m.title) === ti && norm(m.artist) === ar);
+      if (hit) return hit;
+    }
+    if (ti) {
+      const hits = arr.filter(m => m && norm(m.title) === ti);
+      if (hits.length === 1) return hits[0];
+    }
+    return null;
+  }
+
   document.getElementById('exportConfigBtn')?.addEventListener('click', () => {
     try {
+      if (typeof saveRecap === 'function') { try { saveRecap(); } catch (err) {} }
       // Collect every localStorage key (Wrapped/Recap, pinned combos, LRC manual map, Liquid Glass, presets, notes, prefs...)
       const allLS = {};
       for (let i = 0; i < localStorage.length; i++) {
@@ -22029,20 +22239,19 @@ animate();
         try { localStorage.setItem('noctune_pending_lib_restore_v1', JSON.stringify(data.libraryIndex)); } catch (err) {}
       }
 
-      // Restore missing lyrics / vibeProfile / genre onto matching tracks already loaded in playlist
-      if (Array.isArray(data.libraryIndex) && data.libraryIndex.length && Array.isArray(playlist)) {
-        const byFile = new Map();
-        data.libraryIndex.forEach(m => {
-          if (m && m.fileName) byFile.set(m.fileName.toLowerCase(), m);
-          if (m && m.baseName) byFile.set('b:' + m.baseName.toLowerCase(), m);
-        });
+      // Restore missing lyrics / vibeProfile / genre onto matching tracks using 4-tier NFC matcher
+      const restorePool = Array.isArray(data.libraryIndex) && data.libraryIndex.length
+        ? data.libraryIndex
+        : (Array.isArray(data.lyricsBackup) ? data.lyricsBackup.map(x => Object.assign({}, x, { lyrics: x.lines || x.lyrics })) : []);
+      if (restorePool.length && Array.isArray(playlist)) {
         const touched = [];
         playlist.forEach(t => {
           if (!t || t.isDemo) return;
-          const m = byFile.get((t.fileName || '').toLowerCase()) || byFile.get('b:' + (t.baseName || '').toLowerCase());
+          const m = __v73MatchBackupEntry(t, restorePool);
           if (!m) return;
           let changed = false;
-          if ((!t.lyrics || !t.lyrics.length) && Array.isArray(m.lyrics) && m.lyrics.length) { t.lyrics = m.lyrics; changed = true; }
+          const lyr = Array.isArray(m.lyrics) ? m.lyrics : (Array.isArray(m.lines) ? m.lines : null);
+          if ((!t.lyrics || !t.lyrics.length) && lyr && lyr.length) { t.lyrics = lyr; changed = true; }
           if (!t.vibeProfile && m.vibeProfile) { t.vibeProfile = m.vibeProfile; changed = true; }
           if (!t.genre && m.genre) { t.genre = m.genre; changed = true; }
           if (changed) { touched.push(t); restoredTracks++; }
