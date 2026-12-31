@@ -1,11 +1,19 @@
-const CACHE_NAME = 'noctune-studio-v63';
-const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png',
+const CACHE_NAME = 'noctune-studio-v64';
+const ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png',
   './demo/demo-cover.jpg',
-  './demo/demo.lrc'];
+  './demo/demo.lrc'
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.allSettled(ASSETS.map((url) => cache.add(url)))
+    ).then(() => self.skipWaiting())
   );
 });
 
@@ -18,19 +26,28 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  // Bypass Service Worker for audio/media streaming & HTTP Range requests
+  const url = req.url.toLowerCase();
+  if (req.headers.has('range') || url.endsWith('.mp3') || url.endsWith('.flac') || url.endsWith('.m4a') || url.endsWith('.wav') || url.endsWith('.ogg')) {
+    return;
+  }
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    caches.match(req).then((cached) => {
       if (cached) return cached;
-      return fetch(event.request)
+      return fetch(req)
         .then((res) => {
           if (res && res.status === 200 && res.type === 'basic') {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
           }
           return res;
         })
-        .catch(() => caches.match('./index.html'));
+        .catch(() => {
+          if (req.mode === 'navigate') return caches.match('./index.html');
+          return new Response('', { status: 504 });
+        });
     })
   );
 });
