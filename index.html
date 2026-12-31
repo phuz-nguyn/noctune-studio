@@ -14289,6 +14289,28 @@ async function handleFiles(fileList) {
       }
     });
   }
+  // V72: Apply any pending libraryIndex backup (LRC / vibeProfile / genre) onto newly added MP3s
+  try {
+    const rawPend = localStorage.getItem('noctune_pending_lib_restore_v1');
+    if (rawPend) {
+      const pendArr = JSON.parse(rawPend);
+      if (Array.isArray(pendArr) && pendArr.length) {
+        const byFile = new Map();
+        pendArr.forEach(m => {
+          if (m && m.fileName) byFile.set(m.fileName.toLowerCase(), m);
+          if (m && m.baseName) byFile.set('b:' + m.baseName.toLowerCase(), m);
+        });
+        parsed.forEach(t => {
+          if (!t || t.isDemo) return;
+          const m = byFile.get((t.fileName || '').toLowerCase()) || byFile.get('b:' + (t.baseName || '').toLowerCase());
+          if (!m) return;
+          if ((!t.lyrics || !t.lyrics.length) && Array.isArray(m.lyrics) && m.lyrics.length) t.lyrics = m.lyrics;
+          if (!t.vibeProfile && m.vibeProfile) t.vibeProfile = m.vibeProfile;
+          if (!t.genre && m.genre) t.genre = m.genre;
+        });
+      }
+    }
+  } catch (err) {}
   playlist.push(...parsed);
 
   const wasEmpty = currentTrackId === null;
@@ -21945,6 +21967,38 @@ animate();
         });
       }
 
+      // Immediately sync in-memory recapData (Wrapped) so beforeunload/saveRecap() NEVER overwrites with stale empty data!
+      try {
+        const rawRecap = (data.localStorage && data.localStorage[RECAP_KEY]) || localStorage.getItem(RECAP_KEY);
+        if (rawRecap) {
+          const parsedRecap = JSON.parse(rawRecap);
+          if (parsedRecap && typeof parsedRecap === 'object' && typeof recapData !== 'undefined') {
+            recapData = Object.assign(WR_DEF(), parsedRecap);
+            if (typeof renderWrappedHub === 'function') renderWrappedHub();
+          }
+        }
+      } catch (err) {}
+
+      // Sync in-memory artistImages / genreCache / coverCache if present in localStorage
+      try {
+        const rawArt = localStorage.getItem('midnight_artist_images_v1');
+        if (rawArt && typeof artistImages !== 'undefined') artistImages = Object.assign({}, artistImages, JSON.parse(rawArt));
+      } catch (err) {}
+      try {
+        const rawGen = localStorage.getItem('midnight_genre_cache_v1');
+        if (rawGen && typeof genreCache !== 'undefined') {
+          genreCache = Object.assign({}, genreCache, JSON.parse(rawGen));
+          if (typeof applyGenreCacheToPlaylist === 'function') applyGenreCacheToPlaylist();
+        }
+      } catch (err) {}
+      try {
+        const rawCov = localStorage.getItem('midnight_cover_cache_v1');
+        if (rawCov && typeof coverCache !== 'undefined') {
+          coverCache = Object.assign({}, coverCache, JSON.parse(rawCov));
+          if (typeof applyAlbumCoverInheritance === 'function') applyAlbumCoverInheritance();
+        }
+      } catch (err) {}
+
       if (data.state && typeof state === 'object') {
         Object.assign(state, data.state);
         if (typeof syncUI === 'function') syncUI();
@@ -21968,6 +22022,11 @@ animate();
         document.body.classList.add('liquid-glass');
       } else if (localStorage.getItem('noctune_liquid_glass') === '0') {
         document.body.classList.remove('liquid-glass');
+      }
+
+      // Save pending libraryIndex so even MP3 files added AFTER importing .json get their LRC/vibe/genre restored
+      if (Array.isArray(data.libraryIndex) && data.libraryIndex.length) {
+        try { localStorage.setItem('noctune_pending_lib_restore_v1', JSON.stringify(data.libraryIndex)); } catch (err) {}
       }
 
       // Restore missing lyrics / vibeProfile / genre onto matching tracks already loaded in playlist
@@ -21998,7 +22057,11 @@ animate();
       const infoParts = [];
       if (restoredKeys) infoParts.push(`${restoredKeys} mục dữ liệu`);
       if (restoredTracks) infoParts.push(`${restoredTracks} bài lời/vibe`);
-      toast(`Đã nhập backup${infoParts.length ? ' (' + infoParts.join(', ') + ')' : ''}! Tải lại trang để áp dụng đầy đủ ✓`);
+      if (!data.localStorage && !data.libraryIndex) {
+        toast('Đã nhập file cũ (v2 — chỉ gồm cài đặt, chưa có Wrapped/LRC). Hãy xuất lại từ bản mới nhất!');
+      } else {
+        toast(`Đã nhập backup${infoParts.length ? ' (' + infoParts.join(', ') + ')' : ''}! ✓`);
+      }
     } catch (err) { toast('File backup .json không hợp lệ.'); }
   });
 
