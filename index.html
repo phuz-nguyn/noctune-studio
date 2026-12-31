@@ -10991,6 +10991,16 @@ body.perf-soft.glass-morphing #lgSweepOverlay {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
+
+/* ===== V70: MERGE HORIZONTAL/VERTICAL ART STAGE BUTTONS INTO ONE SMART TOGGLE ON ALL DEVICES ===== */
+#stageLayoutVertBtn {
+  display: none !important;
+}
+@media (min-width: 680px) {
+  #stageLayoutHorizBtn {
+    display: inline-flex !important;
+  }
+}
 </style>
 
 </head>
@@ -11689,9 +11699,9 @@ body.perf-soft.glass-morphing #lgSweepOverlay {
               <input type="range" class="gold-slider" id="balanceSlider" min="-100" max="100" step="1" value="0">
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
-              <button type="button" class="pl-small-btn" id="exportConfigBtn" title="Xuất toàn bộ cài đặt & preset ra file .json">⬇️ Xuất cấu hình</button>
-              <label class="pl-small-btn" style="cursor:pointer;" title="Nhập lại cấu hình .json khi chuyển sang điện thoại mới">
-                ⬆️ Nhập cấu hình
+              <button type="button" class="pl-small-btn" id="exportConfigBtn" title="Xuất toàn bộ dữ liệu (Wrapped, Recommend, LRC map, preset, metadata thư viện, ghi chú, Liquid Glass...) ra file .json">⬇️ Xuất toàn bộ</button>
+              <label class="pl-small-btn" style="cursor:pointer;" title="Nhập lại toàn bộ dữ liệu backup .json khi chuyển thiết bị mới">
+                ⬆️ Nhập toàn bộ
                 <input type="file" id="importConfigInput" accept="application/json,.json" hidden>
               </label>
             </div>
@@ -17918,7 +17928,15 @@ function setArtStageLayout(mode) {
   if (!ov) return;
   const already = (mode === 'horizontal' && ov.classList.contains('layout-horizontal')) ||
                   (mode === 'vertical' && ov.classList.contains('layout-vertical'));
-  document.getElementById('stageLayoutHorizBtn')?.classList.toggle('active', mode === 'horizontal');
+  const mergedLayoutBtn = document.getElementById('stageLayoutHorizBtn');
+  if (mergedLayoutBtn) {
+    const isVert = mode === 'vertical';
+    mergedLayoutBtn.textContent = isVert ? '⇅ Dọc' : '⇆ Ngang';
+    mergedLayoutBtn.title = isVert
+      ? 'Đang ở bố cục dọc — nhấn để đổi sang ngang'
+      : 'Đang ở bố cục ngang — nhấn để đổi sang dọc';
+    mergedLayoutBtn.classList.toggle('active', true);
+  }
   document.getElementById('stageLayoutVertBtn')?.classList.toggle('active', mode === 'vertical');
   lsSet('midnight_art_stage_layout', mode);
   if (already) return;
@@ -18125,7 +18143,9 @@ function toggleArtStage(forceState) {
   });
   document.getElementById('stageCloseBtn').addEventListener('click', () => toggleArtStage(false));
   document.getElementById('stageLayoutHorizBtn').addEventListener('click', () => {
-    setArtStageLayout('horizontal');
+    const ov = document.getElementById('artStageOverlay');
+    const nextMode = ov && ov.classList.contains('layout-vertical') ? 'horizontal' : 'vertical';
+    setArtStageLayout(nextMode);
     if (typeof window.__syncMobileStageVisual === 'function') window.__syncMobileStageVisual();
   });
   document.getElementById('stageLayoutVertBtn').addEventListener('click', () => {
@@ -21847,25 +21867,65 @@ animate();
 
   document.getElementById('exportConfigBtn')?.addEventListener('click', () => {
     try {
+      // Collect every localStorage key (Wrapped/Recap, pinned combos, LRC manual map, Liquid Glass, presets, notes, prefs...)
+      const allLS = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k) allLS[k] = localStorage.getItem(k);
+      }
+
+      // Lightweight library metadata index + synced lyrics (no heavy audio/cover blobs)
+      const libIndex = (Array.isArray(playlist) ? playlist : [])
+        .filter(t => t && !t.isDemo)
+        .map(t => ({
+          fileName: t.fileName || '',
+          baseName: t.baseName || '',
+          title: t.title || '',
+          artist: t.artist || '',
+          album: t.album || '',
+          track: t.track ?? null,
+          disc: t.disc || 1,
+          year: t.year || '',
+          genre: t.genre || '',
+          tagSource: t.tagSource || '',
+          duration: isFinite(t.duration) ? Math.round(t.duration * 100) / 100 : 0,
+          addedOrder: t.addedOrder || 0,
+          vibeProfile: t.vibeProfile || null,
+          lyrics: (Array.isArray(t.lyrics) && t.lyrics.length) ? t.lyrics : null
+        }));
+
+      const curTr = (Array.isArray(playlist) ? playlist.find(t => t.id === currentTrackId) : null);
+      const curDeck = (typeof decks !== 'undefined' && decks[activeDeckIdx]) ? decks[activeDeckIdx] : null;
+      const playbackPos = {
+        fileName: curTr ? curTr.fileName : '',
+        title: curTr ? curTr.title : '',
+        time: (curDeck && curDeck.el && isFinite(curDeck.el.currentTime)) ? Math.round(curDeck.el.currentTime * 10) / 10 : 0
+      };
+
       const payload = {
         app: 'Noctune Studio',
-        version: 2,
+        version: 3,
         exportedAt: new Date().toISOString(),
         state: (typeof state === 'object' ? state : {}),
         adv,
         stageVisualMode: localStorage.getItem('midnight_stage_visual_mode') || 'auto',
         customPresets: localStorage.getItem('midnight_custom_presets') || '[]',
-        quickNotes: localStorage.getItem('midnight_quick_notes') || ''
+        quickNotes: localStorage.getItem('midnight_quick_notes') || '',
+        localStorage: allLS,
+        libraryIndex: libIndex,
+        playback: playbackPos
       };
+
+      const dateTag = new Date().toISOString().slice(0, 10);
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'noctune-studio-backup.json';
+      a.download = `noctune-studio-full-backup-${dateTag}.json`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      toast('Đã xuất file noctune-studio-backup.json');
-    } catch (e) { toast('Không thể xuất cấu hình.'); }
+      toast(`Đã xuất backup đầy đủ (${Object.keys(allLS).length} mục cấu hình, ${libIndex.length} bài metadata) ✓`);
+    } catch (e) { toast('Không thể xuất dữ liệu backup.'); }
   });
 
   document.getElementById('importConfigInput')?.addEventListener('change', async (e) => {
@@ -21873,6 +21933,18 @@ animate();
     if (!file) return;
     try {
       const data = JSON.parse(await file.text());
+      let restoredKeys = 0;
+      let restoredTracks = 0;
+
+      // Full v3 localStorage restore (Wrapped/Recap, pinned combos, LRC manual map, Liquid Glass, presets, notes...)
+      if (data.localStorage && typeof data.localStorage === 'object') {
+        Object.entries(data.localStorage).forEach(([k, v]) => {
+          if (typeof v === 'string') {
+            try { localStorage.setItem(k, v); restoredKeys++; } catch (err) {}
+          }
+        });
+      }
+
       if (data.state && typeof state === 'object') {
         Object.assign(state, data.state);
         if (typeof syncUI === 'function') syncUI();
@@ -21892,8 +21964,42 @@ animate();
         localStorage.setItem('midnight_quick_notes', data.quickNotes);
         const qn = document.getElementById('quickNotes'); if (qn) qn.value = data.quickNotes;
       }
-      toast('Đã nhập cấu hình! Tải lại nếu cần cập nhật preset.');
-    } catch (err) { toast('File cấu hình .json không hợp lệ.'); }
+      if (localStorage.getItem('noctune_liquid_glass') === '1') {
+        document.body.classList.add('liquid-glass');
+      } else if (localStorage.getItem('noctune_liquid_glass') === '0') {
+        document.body.classList.remove('liquid-glass');
+      }
+
+      // Restore missing lyrics / vibeProfile / genre onto matching tracks already loaded in playlist
+      if (Array.isArray(data.libraryIndex) && data.libraryIndex.length && Array.isArray(playlist)) {
+        const byFile = new Map();
+        data.libraryIndex.forEach(m => {
+          if (m && m.fileName) byFile.set(m.fileName.toLowerCase(), m);
+          if (m && m.baseName) byFile.set('b:' + m.baseName.toLowerCase(), m);
+        });
+        const touched = [];
+        playlist.forEach(t => {
+          if (!t || t.isDemo) return;
+          const m = byFile.get((t.fileName || '').toLowerCase()) || byFile.get('b:' + (t.baseName || '').toLowerCase());
+          if (!m) return;
+          let changed = false;
+          if ((!t.lyrics || !t.lyrics.length) && Array.isArray(m.lyrics) && m.lyrics.length) { t.lyrics = m.lyrics; changed = true; }
+          if (!t.vibeProfile && m.vibeProfile) { t.vibeProfile = m.vibeProfile; changed = true; }
+          if (!t.genre && m.genre) { t.genre = m.genre; changed = true; }
+          if (changed) { touched.push(t); restoredTracks++; }
+        });
+        if (touched.length && typeof dbSaveTracks === 'function') {
+          try { dbSaveTracks(touched); } catch (err) {}
+          if (typeof renderLyrics === 'function') renderLyrics();
+          if (typeof renderPlaylist === 'function') renderPlaylist();
+        }
+      }
+
+      const infoParts = [];
+      if (restoredKeys) infoParts.push(`${restoredKeys} mục dữ liệu`);
+      if (restoredTracks) infoParts.push(`${restoredTracks} bài lời/vibe`);
+      toast(`Đã nhập backup${infoParts.length ? ' (' + infoParts.join(', ') + ')' : ''}! Tải lại trang để áp dụng đầy đủ ✓`);
+    } catch (err) { toast('File backup .json không hợp lệ.'); }
   });
 
   async function resizeImageToBlob(file, maxSide = 1024) {
