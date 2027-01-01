@@ -3149,7 +3149,7 @@
   .wrapped-story-overlay {
     position: fixed;
     inset: 0;
-    z-index: 1200;
+    z-index: 9999;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -7494,7 +7494,7 @@ body.lite-stage-mode .player-bar {
                 opacity 0.26s ease,
                 visibility 0s linear 0s;
   }
-  @media (max-width: 780px) {
+  @media (max-width: 1180px) {
     .upnext-drawer {
       top: auto;
       left: 0;
@@ -11183,10 +11183,1193 @@ body.liquid-glass .scene-switcher .scene-btn.active {
     font-size: 11.5px !important;
   }
 }
+
+/* ===== V76: FIX TRUNCATED/ELLIPSIS PRESET LABELS ON MOBILE & TABLET/iPAD (<= 1180px) ===== */
+@media (max-width: 1180px) {
+  .combo-chip,
+  .amb-preset-btn {
+    height: auto !important;
+    min-height: 40px !important;
+    white-space: normal !important;
+    align-items: center !important;
+    padding: 8px 10px !important;
+    line-height: 1.28 !important;
+  }
+  .combo-chip .combo-ico,
+  .amb-preset-btn .amb-ico {
+    flex-shrink: 0 !important;
+    align-self: center !important;
+  }
+  .combo-chip .combo-txt,
+  .amb-preset-btn .amb-txt {
+    white-space: normal !important;
+    overflow: hidden !important;
+    text-overflow: unset !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    line-height: 1.28 !important;
+    word-break: break-word !important;
+  }
+  .preset-card .p-title,
+  .preset-card .p-desc,
+  .space-pill {
+    white-space: normal !important;
+    line-height: 1.28 !important;
+  }
+}
+
+@media (max-width: 599px) {
+  .combo-chip,
+  .amb-preset-btn {
+    min-height: 42px !important;
+    padding: 7px 9px !important;
+    gap: 6px !important;
+    font-size: 11.8px !important;
+  }
+}
+
+/* ===== V77: SPACIOUS MOBILE PLAYER BAR, QUICK-JUMP PILL & PERF MODE TOGGLE ===== */
+@media (max-width: 599px) {
+  .player-bar {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    grid-template-areas:
+      "np"
+      "transport"
+      "right" !important;
+    gap: 8px 0 !important;
+    padding: 10px 12px max(10px, env(safe-area-inset-bottom)) !important;
+  }
+  .player-bar > .now-playing {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  .player-bar > .now-playing .np-info {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+  }
+  .player-bar > .now-playing .np-title {
+    font-size: 13.8px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .player-bar > .bar-right {
+    width: 100% !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding-top: 2px !important;
+  }
+  .player-bar > .transport-center {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Floating Quick-Jump Pill (Studio <-> Library) for 1-column Mobile & Tablet/iPad */
+.quick-jump-pill {
+  position: fixed;
+  right: 14px;
+  bottom: calc(var(--player-bar-h, 156px) + 14px);
+  z-index: 64;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(14, 18, 28, 0.86);
+  color: #f8fafc;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, background-color 0.2s ease;
+}
+.quick-jump-pill:active {
+  transform: scale(0.95);
+}
+@media (max-width: 1180px) {
+  body:not(.zen-active):not(.art-stage-open) .quick-jump-pill {
+    display: inline-flex;
+  }
+}
+body.perf-soft .quick-jump-pill {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(14, 18, 28, 0.94) !important;
+}
+
+/* Manual Smooth Mode Segmented Row inside Advanced Card */
+.perf-mode-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.perf-mode-label {
+  font-size: 12px;
+  color: rgba(226, 232, 240, 0.88);
+  font-weight: 600;
+}
+.perf-mode-btns {
+  display: inline-flex;
+  gap: 4px;
+  background: rgba(8, 10, 16, 0.55);
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.perf-mode-btn {
+  border: none;
+  background: transparent;
+  color: rgba(226, 232, 240, 0.8);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.perf-mode-btn.active {
+  background: var(--dyn-accent, #edd074);
+  color: var(--dyn-on-accent, #101420);
+}
+
+/* ===== V78: DEDICATED PC-ONLY FX LAB TAB (PHỐI KHÍ PRO) ===== */
+@media (max-width: 1180px) {
+  .tab-btn[data-tab="lab"],
+  #tab-lab {
+    display: none !important;
+  }
+}
+.lab-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 13px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(237, 208, 116, 0.14), rgba(14, 18, 28, 0.72));
+  border: 1px solid rgba(237, 208, 116, 0.30);
+  margin-bottom: 10px;
+}
+.lab-hero-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dyn-text, #f3dc92);
+}
+.lab-hero-sub {
+  font-size: 11.2px;
+  color: rgba(214, 222, 238, 0.82);
+  margin-top: 2px;
+}
+.lab-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.lab-card {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(11, 14, 22, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.lab-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.8px;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+.lab-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(237, 208, 116, 0.14);
+  color: var(--dyn-text, #f3dc92);
+}
+.lab-row {
+  display: grid;
+  grid-template-columns: 78px 1fr 48px;
+  align-items: center;
+  gap: 8px;
+}
+.lab-row label {
+  font-size: 11px;
+  color: rgba(214, 222, 238, 0.84);
+}
+.lab-val {
+  font-size: 10.8px;
+  font-weight: 600;
+  text-align: right;
+  color: var(--dyn-text, #f3dc92);
+  font-variant-numeric: tabular-nums;
+}
+.lab-guard-btn.active {
+  background: rgba(52, 211, 153, 0.20) !important;
+  border-color: rgba(52, 211, 153, 0.55) !important;
+  color: #a7f3d0 !important;
+}
+
+/* ===== V79: FX LAB QUICK COMBOS & GUIDE POPUP ===== */
+.lab-guide-btn {
+  border-color: rgba(237, 208, 116, 0.38) !important;
+  color: var(--dyn-text, #f3dc92) !important;
+}
+.lab-guide-btn:hover {
+  background: rgba(237, 208, 116, 0.16) !important;
+}
+.lab-presets {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: rgba(11, 14, 22, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 10px;
+}
+.lab-presets-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.8px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: rgba(214, 222, 238, 0.85);
+}
+.lab-presets-head span:last-child {
+  font-weight: 500;
+  font-size: 10.2px;
+  color: rgba(214, 222, 238, 0.56);
+}
+.lab-presets-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.lab-preset-chip {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e6ecf5;
+  border-radius: 9px;
+  padding: 7px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.lab-preset-chip:hover {
+  background: rgba(237, 208, 116, 0.12);
+  border-color: rgba(237, 208, 116, 0.36);
+  transform: translateY(-1px);
+}
+.lab-preset-chip.active {
+  background: var(--dyn-accent, #edd074);
+  border-color: var(--dyn-accent, #edd074);
+  color: var(--dyn-on-accent, #14110a);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+
+/* Guide Modal */
+.lab-guide-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(5, 7, 12, 0.72);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.28s ease, backdrop-filter 0.28s ease, -webkit-backdrop-filter 0.28s ease;
+}
+.lab-guide-modal.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.lab-guide-dialog {
+  width: min(820px, 94vw);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  background: linear-gradient(165deg, rgba(20, 24, 36, 0.96), rgba(10, 12, 20, 0.98));
+  border: 1px solid rgba(237, 208, 116, 0.32);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.62);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(18px) scale(0.955);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+  will-change: transform, opacity;
+}
+.lab-guide-modal.open .lab-guide-dialog {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.lab-guide-modal .lab-guide-tip,
+.lab-guide-modal .lab-guide-item {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease;
+}
+.lab-guide-modal.open .lab-guide-tip {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.05s;
+}
+.lab-guide-modal.open .lab-guide-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+.lab-guide-modal.open .lab-guide-item:nth-child(1) { transition-delay: 0.08s; }
+.lab-guide-modal.open .lab-guide-item:nth-child(2) { transition-delay: 0.11s; }
+.lab-guide-modal.open .lab-guide-item:nth-child(3) { transition-delay: 0.14s; }
+.lab-guide-modal.open .lab-guide-item:nth-child(4) { transition-delay: 0.17s; }
+.lab-guide-modal.open .lab-guide-item:nth-child(5) { transition-delay: 0.20s; }
+.lab-guide-modal.open .lab-guide-item:nth-child(6) { transition-delay: 0.23s; }
+.lab-guide-modal.open .lab-guide-item:nth-child(7) { transition-delay: 0.26s; }
+.lab-guide-modal.open .lab-guide-item:nth-child(8) { transition-delay: 0.29s; }
+.lab-guide-item:hover {
+  border-color: rgba(237, 208, 116, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+}
+.lab-guide-close {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, border-color 0.18s ease;
+}
+.lab-guide-close:hover {
+  transform: rotate(90deg) scale(1.04);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-guide-modal,
+  .lab-guide-dialog,
+  .lab-guide-modal .lab-guide-tip,
+  .lab-guide-modal .lab-guide-item,
+  .lab-guide-close {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+body.liquid-glass .lab-guide-dialog {
+  background: linear-gradient(165deg, rgba(28, 34, 48, 0.80), rgba(14, 18, 28, 0.86));
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.lab-guide-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(237, 208, 116, 0.06);
+}
+.lab-guide-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--dyn-text, #f3dc92);
+}
+.lab-guide-sub {
+  font-size: 11.4px;
+  color: rgba(214, 222, 238, 0.78);
+  margin-top: 2px;
+}
+.lab-guide-close {
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f1f5f9;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.lab-guide-close:hover {
+  background: rgba(237, 208, 116, 0.18);
+  border-color: rgba(237, 208, 116, 0.45);
+}
+.lab-guide-body {
+  padding: 15px 18px 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lab-guide-tip {
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: rgba(52, 211, 153, 0.10);
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  font-size: 11.8px;
+  line-height: 1.5;
+  color: #d1fae5;
+}
+.lab-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.lab-guide-item {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: rgba(226, 232, 240, 0.90);
+}
+.lab-guide-item strong {
+  color: var(--dyn-text, #f3dc92);
+}
+.lab-guide-item-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.lab-guide-item-title span {
+  font-size: 9.8px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(237, 208, 116, 0.14);
+  color: var(--dyn-text, #f3dc92);
+}
+.lab-guide-item ul {
+  margin: 0;
+  padding-left: 15px;
+}
+.lab-guide-item li {
+  margin-bottom: 3px;
+}
+@media (max-width: 1180px) {
+  .lab-guide-modal {
+    display: none !important;
+  }
+}
+
+/* ===== V84: 10-BAND EQ SUITE (9 PRESETS, CURVE, AUTO-PREAMP, A/B, 3 SLOTS) ===== */
+.eq-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.eq-preset-row {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.eq-preset-row .pl-small-btn.active {
+  background: var(--dyn-accent, #edd074) !important;
+  border-color: var(--dyn-accent, #edd074) !important;
+  color: var(--dyn-on-accent, #14110a) !important;
+}
+.eq-tools-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.eq-preamp-badge {
+  font-size: 10.6px;
+  font-weight: 700;
+  color: var(--dyn-text, #f3dc92);
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(237, 208, 116, 0.12);
+  border: 1px solid rgba(237, 208, 116, 0.28);
+  font-variant-numeric: tabular-nums;
+}
+.eq-stage {
+  position: relative;
+  border-radius: 12px;
+  background: rgba(8, 11, 18, 0.44);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 6px 4px 4px;
+  overflow: hidden;
+}
+.eq-curve-svg {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 26px;
+  height: 112px;
+  width: calc(100% - 12px);
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.22s ease;
+}
+.eq-stage.eq-bypassed .eq-curve-svg {
+  opacity: 0.28;
+}
+.eq-stage.eq-bypassed .eq-grid {
+  opacity: 0.58;
+}
+.eq-stage .eq-grid {
+  position: relative;
+  z-index: 1;
+  transition: opacity 0.22s ease;
+}
+.eq-slots-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.eq-slots-label {
+  font-size: 10.6px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-right: 2px;
+}
+.eq-slot-group {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.03);
+}
+.eq-slot-load, .eq-slot-save {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #e2e8f0;
+  font-size: 10.6px;
+  font-weight: 600;
+  padding: 4px 8px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.eq-slot-load:hover, .eq-slot-save:hover {
+  background: rgba(237, 208, 116, 0.16);
+  color: var(--dyn-text, #f3dc92);
+}
+.eq-slot-load.has-data {
+  color: var(--dyn-text, #f3dc92);
+}
+.eq-slot-save {
+  border-left: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 4px 6px;
+  font-size: 10px;
+}
+.eq-ab-btn.bypassed {
+  background: rgba(251, 191, 36, 0.16) !important;
+  border-color: rgba(251, 191, 36, 0.50) !important;
+  color: #fde68a !important;
+}
+.eq-preamp-btn.active {
+  background: rgba(52, 211, 153, 0.16) !important;
+  border-color: rgba(52, 211, 153, 0.48) !important;
+  color: #a7f3d0 !important;
+}
+@media (max-width: 560px) {
+  .eq-curve-svg { display: none; }
+}
+
+/* ===== V85: BUTTER-SMOOTH SLIDER TRANSITIONS & TACTILE FX LAB ===== */
+input[type="range"].gold-slider,
+input[type="range"].eq-vert {
+  transition: background 0.18s ease, box-shadow 0.2s ease, opacity 0.18s ease;
+}
+input[type="range"].gold-slider::-webkit-slider-thumb,
+input[type="range"].eq-vert::-webkit-slider-thumb {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.18s ease;
+  will-change: transform;
+}
+input[type="range"].gold-slider:hover::-webkit-slider-thumb,
+input[type="range"].eq-vert:hover::-webkit-slider-thumb {
+  transform: scale(1.18);
+  box-shadow: 0 0 0 5px rgba(237, 208, 116, 0.18), 0 0 12px var(--dyn-glow, rgba(237, 208, 116, 0.45));
+}
+input[type="range"].gold-slider:active::-webkit-slider-thumb,
+input[type="range"].eq-vert:active::-webkit-slider-thumb {
+  transform: scale(1.28);
+  box-shadow: 0 0 0 7px rgba(237, 208, 116, 0.24), 0 0 16px var(--dyn-glow, rgba(237, 208, 116, 0.6));
+}
+input[type="range"].gold-slider::-moz-range-thumb,
+input[type="range"].eq-vert::-moz-range-thumb {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.18s ease;
+}
+input[type="range"].gold-slider:hover::-moz-range-thumb,
+input[type="range"].eq-vert:hover::-moz-range-thumb {
+  transform: scale(1.18);
+  box-shadow: 0 0 0 5px rgba(237, 208, 116, 0.18), 0 0 12px var(--dyn-glow, rgba(237, 208, 116, 0.45));
+}
+.lab-card {
+  transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+}
+.lab-card:hover {
+  border-color: rgba(237, 208, 116, 0.28);
+  background: rgba(15, 20, 32, 0.78);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+.lab-val, .eq-val {
+  transition: color 0.18s ease, transform 0.16s ease;
+}
+#tab-lab .gold-slider {
+  height: 5px;
+  border-radius: 999px;
+}
+.eq-curve-svg path#eqCurvePath,
+.eq-curve-svg path#eqCurveArea {
+  transition: opacity 0.22s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  input[type="range"].gold-slider,
+  input[type="range"].eq-vert,
+  input[type="range"].gold-slider::-webkit-slider-thumb,
+  input[type="range"].eq-vert::-webkit-slider-thumb,
+  .lab-card,
+  .lab-val,
+  .eq-val {
+    transition: none !important;
+  }
+}
+
+/* ===== V91: PHONE-ONLY FAST SPLASH SCREEN (<= 599px ONLY) ===== */
+.mobile-splash {
+  display: none;
+}
+@media (max-width: 1180px) {
+  .mobile-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 24px;
+    background: radial-gradient(120% 80% at 50% 18%, rgba(237, 208, 116, 0.12), transparent 55%),
+                linear-gradient(180deg, #0b0e17 0%, #06080e 100%);
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                visibility 0.36s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mobile-splash.hide {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.03);
+    pointer-events: none;
+  }
+  .ms-logo-wrap {
+    width: 66px;
+    height: 66px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, rgba(237, 208, 116, 0.18), rgba(20, 24, 36, 0.9));
+    border: 1px solid rgba(237, 208, 116, 0.38);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), 0 0 28px rgba(237, 208, 116, 0.14);
+    margin-bottom: 16px;
+    font-size: 30px;
+    animation: msPulse 1.6s ease-in-out infinite;
+  }
+  @keyframes msPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), 0 0 24px rgba(237, 208, 116, 0.12); }
+    50% { transform: scale(1.04); box-shadow: 0 16px 44px rgba(0, 0, 0, 0.6), 0 0 34px rgba(237, 208, 116, 0.24); }
+  }
+  .ms-title {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .ms-title span {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(237, 208, 116, 0.16);
+    border: 1px solid rgba(237, 208, 116, 0.38);
+    color: #f3dc92;
+  }
+  .ms-bar-track {
+    width: min(220px, 72vw);
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.10);
+    overflow: hidden;
+    margin: 20px 0 10px;
+  }
+  .ms-bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #d8b56b 0%, #f7e4a8 50%, #e5c892 100%);
+    background-size: 200% 100%;
+    box-shadow: 0 0 12px rgba(237, 208, 116, 0.52);
+    transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: msShimmer 1.4s linear infinite;
+    will-change: width, background-position;
+  }
+  @keyframes msShimmer {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+  }
+  .ms-status {
+    font-size: 11.6px;
+    font-weight: 500;
+    color: rgba(214, 222, 238, 0.80);
+    text-align: center;
+    min-height: 17px;
+  }
+  .ms-badge {
+    margin-top: 10px;
+    font-size: 10.4px;
+    font-weight: 600;
+    color: #a7f3d0;
+    background: rgba(52, 211, 153, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.32);
+    padding: 3px 10px;
+    border-radius: 999px;
+    display: none;
+  }
+  .ms-badge.warn {
+    color: #fde68a;
+    background: rgba(251, 191, 36, 0.14);
+    border-color: rgba(251, 191, 36, 0.38);
+  }
+  .ms-badge.show { display: inline-flex; align-items: center; gap: 5px; }
+  .ms-skip {
+    position: absolute;
+    bottom: 26px;
+    font-size: 10.5px;
+    color: rgba(148, 163, 184, 0.62);
+  }
+}
+
+/* ===== V93: TASTE LEARNING, LAB A/B + 3 SLOTS, DEVICE PROFILES, SHARE CODE, CIRC STYLE PILL ===== */
+.lab-ab-btn.bypassed {
+  background: rgba(251, 191, 36, 0.18) !important;
+  border-color: rgba(251, 191, 36, 0.55) !important;
+  color: #fde68a !important;
+}
+.lab-slots-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: rgba(11, 14, 22, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.lab-slots-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.eq-dev-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.eq-dev-btn.active {
+  background: var(--dyn-accent, #edd074) !important;
+  border-color: var(--dyn-accent, #edd074) !important;
+  color: var(--dyn-on-accent, #14110a) !important;
+}
+.circ-style-pill {
+  display: none;
+  pointer-events: auto;
+  appearance: none;
+  margin-top: 4px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(237, 208, 116, 0.34);
+  background: rgba(10, 14, 24, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--dyn-text, #f3dc92);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.18s ease, border-color 0.18s ease;
+}
+.circ-style-pill:hover {
+  background: rgba(237, 208, 116, 0.18);
+  border-color: rgba(237, 208, 116, 0.58);
+  transform: translateY(-1px);
+}
+body.zen-active .circ-style-pill.show {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.share-code-btn {
+  border-color: rgba(125, 211, 252, 0.32) !important;
+  color: #bae6fd !important;
+}
+.share-code-btn:hover {
+  background: rgba(56, 189, 248, 0.16) !important;
+}
+
+/* ===== V95: BOLD IPAD / LARGE-TABLET SCALE BOOST (600px - 1180px) + SPLASH ===== */
+@media (min-width: 600px) and (max-width: 1180px) {
+  /* 1. Splash Screen on iPad (match large tablet canvas) */
+  .ms-logo-wrap {
+    width: clamp(82px, 10vw, 104px) !important;
+    height: clamp(82px, 10vw, 104px) !important;
+    border-radius: 28px !important;
+    font-size: clamp(38px, 4.6vw, 48px) !important;
+    margin-bottom: 22px !important;
+  }
+  .ms-title {
+    font-size: clamp(25px, 3.0vw, 32px) !important;
+    gap: 10px !important;
+  }
+  .ms-title span {
+    font-size: clamp(13px, 1.4vw, 15px) !important;
+    padding: 4px 11px !important;
+  }
+  .ms-bar-track {
+    width: min(380px, 68vw) !important;
+    height: 5px !important;
+    margin: 26px 0 14px !important;
+  }
+  .ms-status {
+    font-size: clamp(15.5px, 1.8vw, 18px) !important;
+  }
+  .ms-badge {
+    font-size: clamp(13px, 1.45vw, 15px) !important;
+    padding: 6px 16px !important;
+    margin-top: 14px !important;
+  }
+  .ms-skip {
+    font-size: clamp(13.5px, 1.5vw, 15.5px) !important;
+    bottom: 34px !important;
+  }
+
+  /* 2. Top Header Brand + Pill Actions + Scene Switcher */
+  .brand {
+    padding: 11px 24px !important;
+    font-size: clamp(19px, 2.3vw, 25px) !important;
+  }
+  .brand-name { font-size: clamp(19px, 2.3vw, 25px) !important; }
+  .brand-badge { font-size: clamp(12.5px, 1.4vw, 14.5px) !important; padding: 3px 10px !important; }
+  .top-actions .pill-btn {
+    padding: 10px 18px !important;
+    font-size: clamp(15px, 1.7vw, 18px) !important;
+    min-height: 46px !important;
+  }
+  .scene-btn {
+    padding: 9px 17px !important;
+    font-size: clamp(14.5px, 1.6vw, 17px) !important;
+    min-height: 42px !important;
+  }
+
+  /* 3. Zen Date, Hint Pill & Circular Style Pill */
+  .flip-date {
+    font-size: clamp(18px, 2.2vw, 24px) !important;
+    letter-spacing: 0.14em !important;
+    margin-top: 4px !important;
+  }
+  .flip-clock-hint {
+    font-size: clamp(15px, 1.7vw, 18px) !important;
+    padding: 10px 20px !important;
+  }
+  .circ-style-pill {
+    font-size: clamp(15px, 1.7vw, 18px) !important;
+    padding: 10px 20px !important;
+    margin-top: 10px !important;
+  }
+
+  /* 4. Bottom Player Bar */
+  .player-bar {
+    padding: 14px 22px 16px !important;
+    gap: 12px 16px !important;
+  }
+  .np-cover, .now-playing img {
+    width: 62px !important;
+    height: 62px !important;
+    border-radius: 12px !important;
+  }
+  .np-title {
+    font-size: clamp(18px, 2.05vw, 22px) !important;
+    line-height: 1.25 !important;
+  }
+  .np-sub {
+    font-size: clamp(14px, 1.55vw, 16.5px) !important;
+  }
+  .bar-right .pill-btn,
+  .bar-right .btn-accent,
+  .bar-right .pl-toggle-btn {
+    padding: 10px 17px !important;
+    font-size: clamp(14.5px, 1.6vw, 17.5px) !important;
+    min-height: 44px !important;
+  }
+  .transport-center .play-btn {
+    width: 56px !important;
+    height: 56px !important;
+    font-size: 21px !important;
+  }
+  .transport-center .icon-btn {
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 19px !important;
+  }
+  .time-lbl, .seek-time {
+    font-size: clamp(14px, 1.55vw, 16.5px) !important;
+  }
+  .ab-btn, .ab-row button {
+    font-size: clamp(13.5px, 1.45vw, 16px) !important;
+    padding: 6px 14px !important;
+    min-height: 34px !important;
+  }
+}
+
+/* ===== V96: ART STAGE LARGE-TABLET UNIFICATION (600px - 1180px) ===== */
+@media (min-width: 600px) and (max-width: 1180px) {
+  .art-stage-overlay.layout-vertical .stage-cover,
+  .art-stage-overlay .stage-cover {
+    width: min(410px, 48vw, 33vh) !important;
+    height: min(410px, 48vw, 33vh) !important;
+    border-radius: 26px !important;
+  }
+  .art-stage-toolbar {
+    padding: 7px 10px !important;
+    gap: 7px !important;
+    min-height: 50px !important;
+  }
+  .art-stage-btn {
+    padding: 9px 14px !important;
+    font-size: clamp(13.5px, 1.5vw, 16px) !important;
+    min-height: 38px !important;
+  }
+  .stage-title {
+    font-size: clamp(23px, 2.7vw, 31px) !important;
+    line-height: 1.2 !important;
+  }
+  .stage-sub, .stage-artist {
+    font-size: clamp(14.5px, 1.65vw, 18px) !important;
+  }
+  .stage-style-pill, .art-style-badge {
+    font-size: clamp(13px, 1.45vw, 15.5px) !important;
+    padding: 5px 14px !important;
+  }
+  .stage-lyric-line {
+    font-size: clamp(17px, 2.0vw, 22px) !important;
+    line-height: 1.45 !important;
+  }
+  .stage-lyric-line.active {
+    font-size: clamp(25px, 3.0vw, 34px) !important;
+    line-height: 1.3 !important;
+  }
+}
+
+/* ===== V97: ZERO-SHIFT ART STAGE TOOLBAR BUTTONS ===== */
+.art-stage-btn {
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+#stageTransparentBtn {
+  min-width: 98px !important;
+  width: 98px !important;
+  text-align: center !important;
+}
+#stageLayoutHorizBtn {
+  min-width: 78px !important;
+  text-align: center !important;
+}
+@media (max-width: 599px) {
+  #stageTransparentBtn {
+    min-width: 92px !important;
+    width: 92px !important;
+  }
+}
+
+/* ===== V98: PREVENT SKYLINE BLEED-THROUGH ON PLAYLIST/STUDIO PANEL AFTER CLOSING ART STAGE ===== */
+.playlist-panel,
+.studio-panel {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+}
+@media (max-width: 1180px) {
+  .playlist-panel,
+  body.liquid-glass .playlist-panel,
+  body.perf-soft .playlist-panel {
+    background: linear-gradient(165deg, rgba(14, 19, 32, 0.90), rgba(8, 12, 22, 0.92)) !important;
+  }
+  .studio-panel,
+  body.liquid-glass .studio-panel,
+  body.perf-soft .studio-panel {
+    background: linear-gradient(165deg, rgba(14, 19, 32, 0.88), rgba(8, 12, 22, 0.91)) !important;
+  }
+}
+body.art-stage-open .workspace {
+  transition: opacity 0.22s var(--ease) !important;
+}
+
+/* ===== V100: ADAPTIVE SIDE EQ BARS (SHOW ONLY WHEN REAL SIDE ROOM EXISTS) ===== */
+.stage-side-eq {
+  transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.stage-cover-wrap.no-side-room .stage-side-eq {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: scaleX(0.2) !important;
+  visibility: hidden !important;
+}
 </style>
 
 </head>
 <body data-scene="city">
+<!-- V91: PHONE-ONLY FAST SPLASH SCREEN -->
+<div class="mobile-splash" id="mobileSplash" aria-hidden="true">
+  <div class="ms-logo-wrap">🌙</div>
+  <div class="ms-title">Noctune <span>STUDIO</span></div>
+  <div class="ms-bar-track"><div class="ms-bar-fill" id="msBarFill"></div></div>
+  <div class="ms-status" id="msStatus">Đang nạp giao diện…</div>
+  <div class="ms-badge" id="msBadge"></div>
+  <div class="ms-skip">Chạm để vào ngay</div>
+</div>
+<script>
+(function() {
+  const el = document.getElementById('mobileSplash');
+  if (!el) return;
+  // Phone + iPad only (<= 1180px), and respect user toggle
+  const spEnabled = localStorage.getItem('noctune_splash_enabled') !== '0';
+  if (window.innerWidth >= 1181 || !spEnabled) {
+    el.remove();
+    return;
+  }
+  const bar = document.getElementById('msBarFill');
+  const status = document.getElementById('msStatus');
+  const badge = document.getElementById('msBadge');
+  const startTs = performance.now();
+  let dismissed = false;
+
+  function setStage(pct, msg) {
+    if (dismissed) return;
+    if (bar) bar.style.width = pct + '%';
+    if (status && msg) status.textContent = msg;
+  }
+
+  function dismiss() {
+    if (dismissed) return;
+    dismissed = true;
+    setStage(100, 'Sẵn sàng ✓');
+    el.classList.add('hide');
+    setTimeout(() => { try { el.remove(); } catch (e) {} }, 420);
+  }
+
+  // Allow impatient tap-to-skip
+  el.addEventListener('click', dismiss);
+
+  // Stage 1: Paint 0% first, then glide smoothly to 42%
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      setStage(42, 'Kiểm tra tương thích…');
+    });
+  });
+  if (badge) {
+    if (location.protocol === 'file:') {
+      badge.textContent = '⚠ Mở file:// có thể chặn Web Audio';
+      badge.classList.add('warn', 'show');
+    } else if (document.body.classList.contains('perf-soft') || localStorage.getItem('noctune_perf_mode') === 'on') {
+      badge.textContent = '⚡ Đang bật Chế độ Mượt';
+      badge.classList.add('show');
+    } else {
+      badge.textContent = '✓ Sẵn sàng trên di động';
+      badge.classList.add('show');
+    }
+  }
+
+  // Stage 2: Glide smoothly 42% -> 76% -> 100% so bar ALWAYS visibly travels
+  const finishWhenReady = () => {
+    setTimeout(() => {
+      if (dismissed) return;
+      setStage(76, 'Đồng bộ thư viện & giao diện…');
+      setTimeout(() => {
+        if (dismissed) return;
+        setStage(100, 'Sẵn sàng ✓');
+        setTimeout(dismiss, 520);
+      }, 340);
+    }, Math.max(120, 320 - (performance.now() - startTs)));
+  };
+
+  if (document.readyState === 'complete') {
+    finishWhenReady();
+  } else {
+    window.addEventListener('load', finishWhenReady, { once: true });
+    document.addEventListener('DOMContentLoaded', () => {
+      setStage(62, 'Đang nạp bộ âm thanh…');
+    }, { once: true });
+  }
+
+  // Safety ceiling so splash can NEVER get stuck
+  setTimeout(dismiss, 2600);
+})();
+</script>
+
 <img id="customBgImg" class="custom-bg-media" alt="" aria-hidden="true">
 <video id="customBgVideo" class="custom-bg-media" autoplay loop muted playsinline aria-hidden="true"></video>
 
@@ -11440,6 +12623,7 @@ body.liquid-glass .scene-switcher .scene-btn.active {
         <button class="tab-btn active" data-tab="sound">🎛️ Âm thanh &amp; Không gian</button>
         <button class="tab-btn" data-tab="eq">🎚️ EQ 10 dải &amp; Mixer</button>
         <button class="tab-btn" data-tab="study">📝 Lời .lrc &amp; Học tập</button>
+        <button class="tab-btn" data-tab="lab" title="Phòng phối khí thủ công chuyên sâu (chỉ PC để mượt & không rè)">🧪 Phối khí Pro</button>
       </nav>
 
       <div class="studio-body">
@@ -11620,16 +12804,57 @@ body.liquid-glass .scene-switcher .scene-btn.active {
         <!-- TAB 2: 10-BAND EQ, TAPE WOBBLE & AMBIENCE MIXER -->
         <div class="tab-pane" id="tab-eq">
           <div class="tuning-card">
-            <div class="section-head" style="margin-bottom:2px;">
+            <div class="eq-toolbar">
               <span class="section-title">EQ 10 băng tần (Graphic Equalizer)</span>
-              <div style="display:flex; gap:5px; flex-wrap:wrap;">
-                <button class="pl-small-btn" data-eqpreset="flat">Phẳng</button>
-                <button class="pl-small-btn" data-eqpreset="bass">Bass sâu</button>
-                <button class="pl-small-btn" data-eqpreset="vocal">Giọng hát</button>
-                <button class="pl-small-btn" data-eqpreset="lofi">Lo-fi</button>
+              <div class="eq-tools-row" style="margin-bottom:0;">
+                <span class="eq-preamp-badge" id="eqPreampBadge" title="Mức hạ ngưỡng tự động chống nén/rè khi kéo EQ dương">Bù: 0.0 dB</span>
+                <button type="button" class="pl-small-btn eq-preamp-btn active" id="eqAutoPreampBtn">🛡️ Preamp: BẬT</button>
+                <button type="button" class="pl-small-btn eq-ab-btn" id="eqBypassBtn">A/B: EQ BẬT</button>
               </div>
             </div>
-            <div class="eq-grid" id="eqGrid"></div>
+            <div class="eq-preset-row" style="margin-bottom:7px;">
+              <button type="button" class="pl-small-btn" data-eqpreset="flat">Phẳng</button>
+              <button type="button" class="pl-small-btn" data-eqpreset="bass">Bass sâu</button>
+              <button type="button" class="pl-small-btn" data-eqpreset="vocal">Giọng hát</button>
+              <button type="button" class="pl-small-btn" data-eqpreset="lofi">Lo-fi</button>
+              <button type="button" class="pl-small-btn" data-eqpreset="vshape">V-Shape</button>
+              <button type="button" class="pl-small-btn" data-eqpreset="warm">Ấm áp</button>
+              <button type="button" class="pl-small-btn" data-eqpreset="air">Sáng thoáng</button>
+              <button type="button" class="pl-small-btn" data-eqpreset="night">Nghe đêm</button>
+              <button type="button" class="pl-small-btn" data-eqpreset="deharsh">Chống chói</button>
+            </div>
+            <div class="eq-stage" id="eqStage">
+              <svg class="eq-curve-svg" id="eqCurveSvg" viewBox="0 0 1000 112" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="eqCurveFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="rgba(237, 208, 116, 0.34)"/>
+                    <stop offset="100%" stop-color="rgba(237, 208, 116, 0.0)"/>
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="56" x2="1000" y2="56" stroke="rgba(255,255,255,0.14)" stroke-width="1" stroke-dasharray="5 5"/>
+                <path id="eqCurveArea" d="" fill="url(#eqCurveFill)"/>
+                <path id="eqCurvePath" d="" fill="none" stroke="rgba(243, 220, 146, 0.92)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div class="eq-grid" id="eqGrid"></div>
+            </div>
+            <div class="eq-slots-bar" id="eqSlotsBar">
+              <span class="eq-slots-label">EQ riêng:</span>
+              <span class="eq-slot-group"><button type="button" class="eq-slot-load" data-eqslot-load="0">Slot 1</button><button type="button" class="eq-slot-save" data-eqslot-save="0" title="Lưu đường EQ hiện tại vào Slot 1">💾</button></span>
+              <span class="eq-slot-group"><button type="button" class="eq-slot-load" data-eqslot-load="1">Slot 2</button><button type="button" class="eq-slot-save" data-eqslot-save="1" title="Lưu đường EQ hiện tại vào Slot 2">💾</button></span>
+              <span class="eq-slot-group"><button type="button" class="eq-slot-load" data-eqslot-load="2">Slot 3</button><button type="button" class="eq-slot-save" data-eqslot-save="2" title="Lưu đường EQ hiện tại vào Slot 3">💾</button></span>
+            </div>
+            <div class="eq-dev-bar" id="eqDeviceBar">
+              <div class="lab-slots-group">
+                <span class="eq-slots-label">Thiết bị nghe:</span>
+                <button type="button" class="pl-small-btn eq-dev-btn active" data-devprof="headphone">🎧 Tai nghe</button>
+                <button type="button" class="pl-small-btn eq-dev-btn" data-devprof="speaker">🔊 Loa PC</button>
+                <button type="button" class="pl-small-btn eq-dev-btn" data-devprof="bluetooth">📻 Bluetooth</button>
+              </div>
+              <div class="lab-slots-group">
+                <button type="button" class="pl-small-btn share-code-btn" id="eqHealthBtn" title="Xem nhanh dung lượng IndexedDB và số bài khớp lời .lrc">📊 Dữ liệu</button>
+                <button type="button" class="pl-small-btn" id="splashToggleBtn" title="Bật/tắt màn hình Splash khi mở app trên điện thoại &amp; iPad">🚀 Splash: BẬT</button>
+              </div>
+            </div>
           </div>
 
           <div class="tuning-card">
@@ -11880,6 +13105,14 @@ body.liquid-glass .scene-switcher .scene-btn.active {
               </div>
               <input type="range" class="gold-slider" id="balanceSlider" min="-100" max="100" step="1" value="0">
             </div>
+            <div class="perf-mode-row">
+              <span class="perf-mode-label">⚡ Chế độ mượt (GPU / Liquid Glass)</span>
+              <div class="perf-mode-btns" id="perfModeBtns">
+                <button type="button" class="perf-mode-btn" data-perf="auto">Auto</button>
+                <button type="button" class="perf-mode-btn" data-perf="on">Bật</button>
+                <button type="button" class="perf-mode-btn" data-perf="off">Tắt</button>
+              </div>
+            </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
               <button type="button" class="pl-small-btn" id="exportConfigBtn" title="Xuất toàn bộ dữ liệu (Wrapped, Recommend, LRC map, preset, metadata thư viện, ghi chú, Liquid Glass...) ra file .json">⬇️ Xuất toàn bộ</button>
               <label class="pl-small-btn" style="cursor:pointer;" title="Nhập lại toàn bộ dữ liệu backup .json khi chuyển thiết bị mới">
@@ -11895,6 +13128,105 @@ body.liquid-glass .scene-switcher .scene-btn.active {
               <span style="font-size:10.5px; color:var(--subtle);">Tự động lưu</span>
             </div>
             <textarea class="quick-notes" id="quickNotes" placeholder="Ghi lại ý tưởng, câu hát hay, việc cần làm trong phiên học..."></textarea>
+          </div>
+        </div>
+
+        <!-- TAB 4: PHỐI KHÍ PRO (PC-ONLY, VOCAL-PROTECTED, ANTI-CLIPPING) -->
+        <div class="tab-pane" id="tab-lab">
+          <div class="lab-hero">
+            <div>
+              <div class="lab-hero-title">🧪 Phòng phối khí thủ công (PC-Only)</div>
+              <div class="lab-hero-sub">9 khối DSP độc lập • Tự bù âm lượng chống rè • Bảo vệ độ rõ Vocal trước khi vào Brickwall Limiter.</div>
+            </div>
+            <div class="lab-actions">
+              <button type="button" class="pl-small-btn lab-guard-btn active" id="labVocalGuardBtn" title="Tự nâng nhẹ độ nét 2.6 kHz và cắt đục 320 Hz khi bật nhiều FX">🛡️ Bảo vệ Vocal: BẬT</button>
+              <button type="button" class="pl-small-btn lab-ab-btn" id="labBypassBtn">A/B: FX BẬT</button>
+              <button type="button" class="pl-small-btn lab-guide-btn" id="labGuideBtn">📘 Hướng dẫn</button>
+              <button type="button" class="pl-small-btn" id="labResetBtn">🔄 Đặt lại</button>
+            </div>
+          </div>
+
+                    <div class="lab-presets" id="labPresets">
+            <div class="lab-presets-head">
+              <span>⚡ Combo bấm ăn ngay</span>
+              <span>Bấm để áp thông số mẫu • Tự giữ 🛡️ Bảo vệ Vocal</span>
+            </div>
+            <div class="lab-presets-row">
+              <button type="button" class="lab-preset-chip active" data-lab-preset="flat">↺ Mặc định</button>
+              <button type="button" class="lab-preset-chip" data-lab-preset="vocalWide">🎤 Vocal nổi &amp; Rộng</button>
+              <button type="button" class="lab-preset-chip" data-lab-preset="ballad">🌙 Ballad bay bổng</button>
+              <button type="button" class="lab-preset-chip" data-lab-preset="balanced">⚖️ Đều tiếng</button>
+              <button type="button" class="lab-preset-chip" data-lab-preset="lofi">📼 Lo-Fi hoài niệm</button>
+              <button type="button" class="lab-preset-chip" data-lab-preset="tightBass">🔊 Bass gọn &amp; Sạch</button>
+              <button type="button" class="lab-preset-chip" data-lab-preset="clubPump">⚡ Club Pump nhẹ</button>
+              <button type="button" class="lab-preset-chip" data-lab-preset="asmr">🎧 ASMR sát tai</button>
+            </div>
+          </div>
+
+          <div class="lab-slots-bar" id="labSlotsBar">
+            <div class="lab-slots-group">
+              <span class="eq-slots-label">Combo riêng:</span>
+              <span class="eq-slot-group"><button type="button" class="eq-slot-load" data-labslot-load="0">Slot 1</button><button type="button" class="eq-slot-save" data-labslot-save="0" title="Lưu Phối khí Pro vào Slot 1">💾</button></span>
+              <span class="eq-slot-group"><button type="button" class="eq-slot-load" data-labslot-load="1">Slot 2</button><button type="button" class="eq-slot-save" data-labslot-save="1" title="Lưu Phối khí Pro vào Slot 2">💾</button></span>
+              <span class="eq-slot-group"><button type="button" class="eq-slot-load" data-labslot-load="2">Slot 3</button><button type="button" class="eq-slot-save" data-labslot-save="2" title="Lưu Phối khí Pro vào Slot 3">💾</button></span>
+            </div>
+            <div class="lab-slots-group">
+              <button type="button" class="pl-small-btn share-code-btn" id="labCopyCodeBtn" title="Sao chép mã combo gồm Kết cấu + Không gian + EQ + Phối khí Pro">📋 Copy mã</button>
+              <button type="button" class="pl-small-btn share-code-btn" id="labPasteCodeBtn" title="Dán mã combo NCT1 để nạp nhanh">📥 Dán mã</button>
+            </div>
+          </div>
+
+          <div class="lab-grid">
+            <div class="lab-card">
+              <div class="lab-card-head"><span>1. HPF + Resonance (Q)</span><span class="lab-badge">Filter</span></div>
+              <div class="lab-row"><label>Cắt trầm</label><input type="range" class="gold-slider" id="labHpf" min="20" max="240" step="2" value="20"><span class="lab-val" id="labHpfVal">20 Hz</span></div>
+              <div class="lab-row"><label>Đỉnh Q</label><input type="range" class="gold-slider" id="labHpfQ" min="0.5" max="8" step="0.1" value="0.7"><span class="lab-val" id="labHpfQVal">0.7</span></div>
+            </div>
+
+            <div class="lab-card">
+              <div class="lab-card-head"><span>2. Tube Saturation</span><span class="lab-badge">Hài ấm</span></div>
+              <div class="lab-row"><label>Độ ấm</label><input type="range" class="gold-slider" id="labSat" min="0" max="100" step="1" value="0"><span class="lab-val" id="labSatVal">0%</span></div>
+              <div class="lab-row"><label>Độ gắt</label><input type="range" class="gold-slider" id="labSatDrive" min="1" max="8" step="0.2" value="2.2"><span class="lab-val" id="labSatDriveVal">2.2</span></div>
+            </div>
+
+            <div class="lab-card">
+              <div class="lab-card-head"><span>3. Mid / Side Matrix</span><span class="lab-badge">Stereo</span></div>
+              <div class="lab-row"><label>Độ rộng</label><input type="range" class="gold-slider" id="labWidth" min="0" max="200" step="2" value="100"><span class="lab-val" id="labWidthVal">100%</span></div>
+              <div class="lab-row"><label>Mid (Giữa)</label><input type="range" class="gold-slider" id="labMid" min="50" max="150" step="2" value="100"><span class="lab-val" id="labMidVal">100%</span></div>
+            </div>
+
+            <div class="lab-card">
+              <div class="lab-card-head"><span>4. Ping-Pong Delay</span><span class="lab-badge">Echo</span></div>
+              <div class="lab-row"><label>Mix</label><input type="range" class="gold-slider" id="labDelayMix" min="0" max="55" step="1" value="0"><span class="lab-val" id="labDelayMixVal">0%</span></div>
+              <div class="lab-row"><label>Time</label><input type="range" class="gold-slider" id="labDelayTime" min="120" max="750" step="10" value="320"><span class="lab-val" id="labDelayTimeVal">320ms</span></div>
+              <div class="lab-row"><label>Feedback</label><input type="range" class="gold-slider" id="labDelayFb" min="0" max="65" step="1" value="32"><span class="lab-val" id="labDelayFbVal">32%</span></div>
+            </div>
+
+            <div class="lab-card">
+              <div class="lab-card-head"><span>5. Reverb Pre-Delay</span><span class="lab-badge">Tách Vocal</span></div>
+              <div class="lab-row"><label>Pre-Delay</label><input type="range" class="gold-slider" id="labPreDelay" min="0" max="100" step="2" value="0"><span class="lab-val" id="labPreDelayVal">0ms</span></div>
+              <div class="lab-row"><label>Rung nhẹ</label><input type="range" class="gold-slider" id="labChorusMix" min="0" max="60" step="1" value="0"><span class="lab-val" id="labChorusMixVal">0%</span></div>
+            </div>
+
+            <div class="lab-card">
+              <div class="lab-card-head"><span>6. Chorus / Flanger</span><span class="lab-badge">Modulation</span></div>
+              <div class="lab-row"><label>Rate</label><input type="range" class="gold-slider" id="labChorusRate" min="0.1" max="6" step="0.1" value="1.2"><span class="lab-val" id="labChorusRateVal">1.2Hz</span></div>
+              <div class="lab-row"><label>Depth</label><input type="range" class="gold-slider" id="labChorusDepth" min="0" max="100" step="2" value="40"><span class="lab-val" id="labChorusDepthVal">40%</span></div>
+            </div>
+
+            <div class="lab-card">
+              <div class="lab-card-head"><span>7. Manual Compressor</span><span class="lab-badge">Cân bằng</span></div>
+              <div class="lab-row"><label>Threshold</label><input type="range" class="gold-slider" id="labCompThr" min="-36" max="0" step="1" value="0"><span class="lab-val" id="labCompThrVal">0 dB</span></div>
+              <div class="lab-row"><label>Ratio</label><input type="range" class="gold-slider" id="labCompRatio" min="1" max="12" step="0.5" value="1"><span class="lab-val" id="labCompRatioVal">1.0:1</span></div>
+              <div class="lab-row"><label>Release</label><input type="range" class="gold-slider" id="labCompRel" min="60" max="600" step="10" value="180"><span class="lab-val" id="labCompRelVal">180ms</span></div>
+            </div>
+
+            <div class="lab-card">
+              <div class="lab-card-head"><span>8. Warm Tape Lo-Fi</span><span class="lab-badge">Retro</span></div>
+              <div class="lab-row"><label>Mix</label><input type="range" class="gold-slider" id="labCrush" min="0" max="100" step="1" value="0"><span class="lab-val" id="labCrushVal">0%</span></div>
+              <div class="lab-row"><label>Sidechain</label><input type="range" class="gold-slider" id="labPumpDepth" min="0" max="80" step="2" value="0"><span class="lab-val" id="labPumpDepthVal">0%</span></div>
+              <div class="lab-row"><label>Nhịp bơm</label><input type="range" class="gold-slider" id="labPumpRate" min="0.5" max="4" step="0.1" value="2.0"><span class="lab-val" id="labPumpRateVal">2.0Hz</span></div>
+            </div>
           </div>
         </div>
       </div>
@@ -12074,10 +13406,15 @@ body.liquid-glass .scene-switcher .scene-btn.active {
 const EQ_FREQS = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
 const EQ_LABELS = ['31', '62', '125', '250', '500', '1k', '2k', '4k', '8k', '16k'];
 const EQ_PRESETS = {
-  flat:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-  bass:  [7, 6, 5, 2, 0, 0, 1, 2, 2, 1],
-  vocal: [-2, -2, -1, 1, 4, 5, 4, 2, 0, -1],
-  lofi:  [3, 3, 2, 1, 0, -2, -4, -6, -8, -10]
+  flat:    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  bass:    [7, 6, 5, 2, 0, 0, 1, 2, 2, 1],
+  vocal:   [-2, -2, -1, 1, 4, 5, 4, 2, 0, -1],
+  lofi:    [3, 3, 2, 1, 0, -2, -4, -6, -8, -10],
+  vshape:  [5, 4, 2, -1, -2, -1, 2, 4, 5, 4],
+  warm:    [2, 3, 3, 2, 1, 0, -1, -1, -2, -3],
+  air:     [0, 0, 0, -1, 0, 1, 2, 4, 5, 6],
+  night:   [-4, -2, 0, 1, 1, 0, -2, -3, -4, -5],
+  deharsh: [0, 0, 0, 1, 1, -1, -3, -4, -2, 0]
 };
 
 const TEXTURE_PRESETS = [
@@ -12120,7 +13457,13 @@ const TEXTURE_PRESETS = [
   { id: 'hanoi_nostalgia', name: 'Hoài niệm phố cũ', desc: 'Ấm mộc, tự sự đời', vals: { speed: 0.97, pitchUnlocked: true, bass: 2, treble: 0, lpf: 10800, reverbAdd: 14, vinyl: 24, wobble: 10, mode8D: false, radioMode: false } },
   { id: 'hyperpop_euphoric', name: 'Hyperpop rực rỡ', desc: 'Sáng căng, giải tỏa', vals: { speed: 1.04, pitchUnlocked: false, bass: 5, treble: 5, lpf: 18000, reverbAdd: 16, vinyl: 0, wobble: 0, mode8D: false, radioMode: false } },
   { id: 'metal_rage', name: 'Metal / Rage OST', desc: 'Căng gắt, riff bén', vals: { speed: 1.00, pitchUnlocked: false, bass: 6, treble: 4.5, lpf: 18000, reverbAdd: 6, vinyl: 0, wobble: 0, mode8D: false, radioMode: false } },
-  { id: 'industrial_doom', name: 'Industrial / Doom', desc: 'Nặng đô, tối uy lực', vals: { speed: 0.96, pitchUnlocked: true, bass: 6.5, treble: 3.5, lpf: 16800, reverbAdd: 10, vinyl: 0, wobble: 0, mode8D: false, radioMode: false } }
+  { id: 'industrial_doom', name: 'Industrial / Doom', desc: 'Nặng đô, tối uy lực', vals: { speed: 0.96, pitchUnlocked: true, bass: 6.5, treble: 3.5, lpf: 16800, reverbAdd: 10, vinyl: 0, wobble: 0, mode8D: false, radioMode: false } },
+  { id: 'deep_work', name: 'Deep Work', desc: 'Tập trung sâu, sạch khô', vals: { speed: 1.00, pitchUnlocked: false, bass: -1.5, treble: -0.5, lpf: 13800, reverbAdd: -8, vinyl: 0, wobble: 0, mode8D: false, radioMode: false } },
+  { id: 'vocal_booth', name: 'Vocal áp sát', desc: 'Giọng hát gần, ấm mộc', vals: { speed: 1.00, pitchUnlocked: false, bass: 1.0, treble: 2.2, lpf: 16500, reverbAdd: -4, vinyl: 0, wobble: 0, mode8D: false, radioMode: false } },
+  { id: 'cardio_gym', name: 'Cardio / Gym', desc: '1.04x • Bass chặt, rõ nhịp', vals: { speed: 1.04, pitchUnlocked: false, bass: 4.5, treble: 2.5, lpf: 18200, reverbAdd: -2, vinyl: 0, wobble: 0, mode8D: false, radioMode: false } },
+  { id: 'sleep_safe', name: 'Ngủ êm', desc: 'Dịu gắt, không giật mình', vals: { speed: 0.95, pitchUnlocked: false, bass: 0.5, treble: -3.5, lpf: 9600, reverbAdd: 6, vinyl: 0, wobble: 4, mode8D: false, radioMode: false } },
+  { id: 'wide_stereo', name: 'Wide Stereo', desc: 'Vòm rộng tĩnh, không xoay', vals: { speed: 1.00, pitchUnlocked: false, bass: 1.5, treble: 1.5, lpf: 18000, reverbAdd: 6, vinyl: 0, wobble: 0, mode8D: false, radioMode: false } },
+  { id: 'beat_focus', name: 'Beat Focus', desc: 'Lùi nhẹ giọng, nổi hòa âm', vals: { speed: 1.00, pitchUnlocked: false, bass: 3.0, treble: 1.8, lpf: 17400, reverbAdd: 4, vinyl: 0, wobble: 0, mode8D: false, radioMode: false } }
 ];
 
 const AMBIENCE_KEYS = [
@@ -12218,7 +13561,10 @@ const SPACE_PRESETS = [
   { id: 'hanoi_home', icon: '🏮', name: 'Phố cũ hoài niệm', scene: 'city', vals: { reverb: 28, room: 2.4, mallSpeaker: false, hpf: 55, early: 0.16, rain: 0, wind: 14, cafe: 12, fire: 0, city: 26, crickets: 18, vinyl: 18, airLPF: 6200 } },
   { id: 'euphoric_horizon', icon: '⚡', name: 'Không gian bùng nổ sáng', scene: 'synth', vals: { reverb: 34, room: 3.0, mallSpeaker: false, hpf: 40, early: 0.20, rain: 0, wind: 14, cafe: 0, fire: 0, brightpad: 24, synthpad: 16, chimes: 12, airLPF: 15500 } },
   { id: 'boss_arena', icon: '⚔️', name: 'Đấu trường Thép', scene: 'synth', vals: { reverb: 24, room: 2.8, mallSpeaker: false, hpf: 38, early: 0.16, rain: 0, wind: 18, cafe: 0, fire: 12, thunder: 22, synthpad: 18, airLPF: 16500 } },
-  { id: 'industrial_forge', icon: '🔥', name: 'Hầm Lò Industrial', scene: 'highway', vals: { reverb: 30, room: 3.4, mallSpeaker: false, hpf: 32, early: 0.22, rain: 0, wind: 16, cafe: 0, fire: 26, thunder: 14, synthpad: 20, airLPF: 15200 } }
+  { id: 'industrial_forge', icon: '🔥', name: 'Hầm Lò Industrial', scene: 'highway', vals: { reverb: 30, room: 3.4, mallSpeaker: false, hpf: 32, early: 0.22, rain: 0, wind: 16, cafe: 0, fire: 26, thunder: 14, synthpad: 20, airLPF: 15200 } },
+  { id: 'living_room_hifi', icon: '🛋️', name: 'Phòng khách Hi-Fi', scene: 'studio', vals: { reverb: 14, room: 1.6, mallSpeaker: false, hpf: 24, early: 0.14, rain: 0, wind: 0, cafe: 0, fire: 0, thunder: 0, synthpad: 0, airLPF: 17500 } },
+  { id: 'quiet_library', icon: '📚', name: 'Thư viện yên tĩnh', scene: 'cafe', vals: { reverb: 8, room: 1.1, mallSpeaker: false, hpf: 28, early: 0.08, rain: 0, wind: 0, cafe: 0, fire: 0, thunder: 0, synthpad: 0, airLPF: 15200 } },
+  { id: 'bathroom_echo', icon: '🚿', name: 'Phòng tắm (Echo)', scene: 'rain', vals: { reverb: 42, room: 2.1, mallSpeaker: false, hpf: 110, early: 0.34, rain: 0, wind: 0, cafe: 0, fire: 0, thunder: 0, synthpad: 0, airLPF: 12800 } }
 ];
 
 const QUICK_COMBOS = [
@@ -12492,7 +13838,25 @@ function initAudioEngine() {
   panLFOGain.connect(panner8D.pan);
   panLFO.start();
 
-  prev.connect(bassFilter);
+  // V78: Safe Anti-Clipping Vocal-Protected FX Lab Bus (active only when Desktop >= 1181px)
+  window.__fxLabNodes = null;
+  if (typeof window.__buildFxLabBus === 'function' && window.innerWidth >= 1181) {
+    try {
+      const labBus = window.__buildFxLabBus(audioCtx);
+      if (labBus && labBus.input && labBus.output) {
+        prev.connect(labBus.input);
+        labBus.output.connect(bassFilter);
+        window.__fxLabNodes = labBus;
+        if (typeof window.__applyFxLabParams === 'function') window.__applyFxLabParams();
+      } else {
+        prev.connect(bassFilter);
+      }
+    } catch (e) {
+      prev.connect(bassFilter);
+    }
+  } else {
+    prev.connect(bassFilter);
+  }
   bassFilter.connect(trebleFilter);
   trebleFilter.connect(ceilingHPF);
   ceilingHPF.connect(radioMidFilter);
@@ -13138,9 +14502,17 @@ function applyAudioParams(immediate = false) {
   const tc = immediate ? 0.001 : 0.1;
 
   bypassDryGain.gain.setTargetAtTime(state.fxBypassed ? 1 : 0, now, 0.03);
-  fxInputGain.gain.setTargetAtTime(state.fxBypassed ? 0 : 1, now, 0.03);
+  // V84: Auto-Preamp headroom trim + EQ A/B bypass
+  const eqByp = !!window.__eqBypassed;
+  const eqPreOn = window.__eqAutoPreamp !== false;
+  const eqMaxPos = Math.max(0, ...(state.eq || [0]));
+  const eqTrimDb = (!eqByp && eqPreOn && eqMaxPos > 0) ? -Math.min(8, eqMaxPos * 0.72) : 0;
+  const eqPreLin = Math.pow(10, eqTrimDb / 20);
+  fxInputGain.gain.setTargetAtTime(state.fxBypassed ? 0 : eqPreLin, now, 0.03);
+  const preBadge = document.getElementById('eqPreampBadge');
+  if (preBadge) preBadge.textContent = 'Bù: ' + (eqTrimDb === 0 ? '0.0' : eqTrimDb.toFixed(1)) + ' dB';
 
-  eqFilters.forEach((f, idx) => f.gain.setTargetAtTime(state.eq[idx] || 0, now, tc));
+  eqFilters.forEach((f, idx) => f.gain.setTargetAtTime(eqByp ? 0 : (state.eq[idx] || 0), now, tc));
   // Natural Studio Vocal Clarity (0..100%) — auto-scales down on band-limited combos to prevent telephone/nasal tone
   const vLevel = (typeof window.__vocalBoostPct === 'number' ? window.__vocalBoostPct : 65) / 100;
   const isBandLimitedCombo = !!(state.radioMode || state.mallSpeaker);
@@ -15586,9 +16958,13 @@ function renderEQ() {
       const i = parseInt(sl.dataset.eq, 10);
       state.eq[i] = parseInt(sl.value, 10);
       document.getElementById(`eqv_${i}`).textContent = `${state.eq[i]>0?'+':''}${state.eq[i]}`;
+      if (typeof window.__updateEqCurve === 'function') window.__updateEqCurve();
+      if (typeof window.__syncEqPresetActive === 'function') window.__syncEqPresetActive();
       applyAudioParams();
     });
   });
+  if (typeof window.__updateEqCurve === 'function') window.__updateEqCurve();
+  if (typeof window.__syncEqPresetActive === 'function') window.__syncEqPresetActive();
 }
 
 function renderUserPresets() {
@@ -17191,7 +18567,7 @@ function applyStudioUiState(inZen) {
     if (sc && sc.scrollLeft < 12) sc.scrollLeft = 0;
   }
   clearTimeout(window.__zenResizeTimer);
-  window.__zenResizeTimer = setTimeout(() => { window.dispatchEvent(new Event('resize')); }, 380);
+  window.__zenResizeTimer = setTimeout(() => { if (typeof W === 'undefined' || W !== window.innerWidth || H !== window.innerHeight) window.dispatchEvent(new Event('resize')); }, 90);
   zenBtnEl.classList.toggle('active', inZen);
   zenBtnEl.innerHTML = inZen ? '<span class="zen-lbl-full">↩ Hiện lại giao diện</span><span class="zen-lbl-short">↩ Hiện</span>' : '<span class="zen-lbl-full">✨ Ngắm cảnh</span><span class="zen-lbl-short">✨ Ngắm</span>';
   zenBtnEl.title = inZen ? 'Hiện lại toàn bộ giao diện Studio' : 'Ẩn giao diện để ngắm cảnh';
@@ -17310,7 +18686,11 @@ document.getElementById('flipClock').addEventListener('click', () => {
 const canvas = document.getElementById('stage');
 const ctx = canvas.getContext('2d');
 let W = 0, H = 0, animTime = 0;
-function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+function resize() {
+  const nw = window.innerWidth, nh = window.innerHeight;
+  if (nw === W && nh === H) return;
+  W = canvas.width = nw; H = canvas.height = nh;
+}
 window.addEventListener('resize', resize); resize();
 
 const bokehLights = Array.from({ length: 28 }, () => ({
@@ -17356,6 +18736,7 @@ window.__scheduleCircSpecOpen = function(delayMs = 200) {
     const wsHidden = document.getElementById('workspace')?.classList.contains('zen-hidden');
     const artOpen = document.body.classList.contains('art-stage-open') || (typeof artStageOpen !== 'undefined' && !!artStageOpen);
     if (state.circSpec && wsHidden && !artOpen) {
+      __circSpecLastTs = performance.now();
       __circSpecPhase = 'drawing';
     } else {
       __circSpecPhase = 'hidden';
@@ -17374,6 +18755,7 @@ window.__eraseCircSpecThen = function(cb) {
     return false;
   }
   __circSpecOnErased = typeof cb === 'function' ? cb : null;
+  __circSpecLastTs = performance.now();
   __circSpecPhase = 'erasing';
   return true;
 };
@@ -17444,9 +18826,31 @@ function renderCircularSpectrum(bass) {
   const bassRate = targetBass > __circSpecBass ? 14.0 : 3.2;
   __circSpecBass += (targetBass - __circSpecBass) * (1 - Math.exp(-bassRate * cdt));
 
-  // FIXED full radius (never shrinks/fades as a pre-existing ring!)
-  const cx = W / 2, cy = H / 2 - 18;
-  const baseR = Math.max(Math.min(W, H) * 0.21, W < 600 ? 124 : 138) + __circSpecBass * 18;
+  // V90: Responsive safe radius — compact inside edges on phones (<600px), full clock-clearance on iPad/PC
+  const isPhone = W < 600;
+  const cx = W / 2, cy = H / 2 - (isPhone ? 24 : 18);
+  const outerMax = Math.min(W, H) * 0.5 - (isPhone ? 12 : 16);
+  let baseR, maxBarLen;
+  if (isPhone) {
+    const phoneBaseCap = Math.max(92, outerMax - 30);
+    const phoneRawR = Math.min(phoneBaseCap, Math.max(104, W * 0.31));
+    baseR = phoneRawR + __circSpecBass * 8;
+    maxBarLen = Math.min(26, Math.max(14, outerMax - baseR));
+  } else {
+    let minSafeR = Math.max(Math.min(W, H) * 0.22, 148);
+    const fcEl = document.getElementById('flipClock');
+    if (fcEl && fcEl.classList.contains('show')) {
+      const fcRect = fcEl.getBoundingClientRect();
+      if (fcRect.width > 0 && fcRect.height > 0) {
+        const maxDx = Math.max(Math.abs(fcRect.left - cx), Math.abs(fcRect.right - cx));
+        const maxDy = Math.max(Math.abs(fcRect.top - cy), Math.abs(fcRect.bottom - cy));
+        const clockClearR = Math.hypot(maxDx, maxDy) + 16;
+        minSafeR = Math.max(minSafeR, Math.min(outerMax - 42, clockClearR));
+      }
+    }
+    baseR = minSafeR + __circSpecBass * 14;
+    maxBarLen = Math.min(58, Math.max(22, (outerMax - baseR) * 0.92));
+  }
   const count = 64;
 
   ctx.save();
@@ -17458,24 +18862,69 @@ function renderCircularSpectrum(bass) {
   ctx.arc(cx, cy, baseR, startAngle, startAngle + sweepAngle);
   ctx.stroke();
 
-  // Draw only the bars along the path already traced by the pen
-  ctx.strokeStyle = `rgba(${dynRGB[0]},${dynRGB[1]},${dynRGB[2]},0.95)`;
-  ctx.lineWidth = 3.2;
+  // V93: Smooth color lerp when changing tracks + 3 selectable styles (bars | wave | dots)
+  if (!window.__circRgb) window.__circRgb = [dynRGB[0], dynRGB[1], dynRGB[2]];
+  const cLerp = 1 - Math.exp(-3.8 * cdt);
+  window.__circRgb[0] += (dynRGB[0] - window.__circRgb[0]) * cLerp;
+  window.__circRgb[1] += (dynRGB[1] - window.__circRgb[1]) * cLerp;
+  window.__circRgb[2] += (dynRGB[2] - window.__circRgb[2]) * cLerp;
+  const cr = Math.round(window.__circRgb[0]);
+  const cg = Math.round(window.__circRgb[1]);
+  const cb = Math.round(window.__circRgb[2]);
+  const circStyle = window.__circSpecStyle || 'bars';
+
   for (let i = 0; i < count; i++) {
     const frac = i / count;
-    if (frac > sweepFrac) break;
-    const ang = startAngle + frac * Math.PI * 2;
     const idleWave = 0.08 + 0.07 * Math.sin(animTime * 2.2 + frac * Math.PI * 6);
     const rawVal = (typeof dataArray !== 'undefined' && dataArray && !isPausedByUser) ? dataArray[i % dataArray.length] / 255 : idleWave;
     const targetVal = Math.max(idleWave, rawVal);
-    // Snappy attack on beats, slow silky decay (~0.9s) when pausing or dropping
     const barRate = targetVal > __circSpecSmooth[i] ? 16.0 : 3.4;
     __circSpecSmooth[i] += (targetVal - __circSpecSmooth[i]) * (1 - Math.exp(-barRate * cdt));
-    const len = 10 + __circSpecSmooth[i] * 66;
+  }
+
+  if (circStyle === 'wave') {
+    ctx.strokeStyle = `rgba(${cr},${cg},${cb},0.94)`;
+    ctx.lineWidth = 2.8;
     ctx.beginPath();
-    ctx.moveTo(cx + Math.cos(ang) * baseR, cy + Math.sin(ang) * baseR);
-    ctx.lineTo(cx + Math.cos(ang) * (baseR + len), cy + Math.sin(ang) * (baseR + len));
+    let started = false;
+    for (let i = 0; i <= count; i++) {
+      const idx = i % count;
+      const frac = i / count;
+      if (frac > sweepFrac) break;
+      const ang = startAngle + frac * Math.PI * 2;
+      const r = baseR + 6 + __circSpecSmooth[idx] * maxBarLen;
+      const px = cx + Math.cos(ang) * r;
+      const py = cy + Math.sin(ang) * r;
+      if (!started) { ctx.moveTo(px, py); started = true; }
+      else ctx.lineTo(px, py);
+    }
     ctx.stroke();
+  } else if (circStyle === 'dots') {
+    ctx.fillStyle = `rgba(${cr},${cg},${cb},0.96)`;
+    for (let i = 0; i < count; i++) {
+      const frac = i / count;
+      if (frac > sweepFrac) break;
+      const ang = startAngle + frac * Math.PI * 2;
+      const val = __circSpecSmooth[i];
+      const r = baseR + 10 + val * maxBarLen;
+      const dotR = 2.2 + val * 3.0;
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(ang) * r, cy + Math.sin(ang) * r, dotR, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else {
+    ctx.strokeStyle = `rgba(${cr},${cg},${cb},0.95)`;
+    ctx.lineWidth = 3.2;
+    for (let i = 0; i < count; i++) {
+      const frac = i / count;
+      if (frac > sweepFrac) break;
+      const ang = startAngle + frac * Math.PI * 2;
+      const len = 10 + __circSpecSmooth[i] * maxBarLen;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(ang) * baseR, cy + Math.sin(ang) * baseR);
+      ctx.lineTo(cx + Math.cos(ang) * (baseR + len), cy + Math.sin(ang) * (baseR + len));
+      ctx.stroke();
+    }
   }
 
   // Glowing pen tip riding the active draw/erase edge while sweeping
@@ -21318,10 +22767,31 @@ function pickComboForTrack(track, profile) {
     const dWrm = (vibe.warmth - cv.warmth) * 0.95;
     const dist = Math.sqrt(dVal * dVal + dEng * dEng + dSpc * dSpc + dWrm * dWrm);
 
-    let score = (1.6 - dist) * 52;
-    score += Number(bucketPrefs[c.label] || 0) * 4.5; // Learned preference bias
-    score += ((seed + idx * 17) % 100) / 40; // gentle deterministic variety on near-ties
-    if (c.label === lastRecommendedComboLabel) score -= 24;
+    // V77: Semantic genre/mood polarity guardrails so unrelated combos never hijack Top 3
+    const cLabel = String(c.label || '').toLowerCase();
+    const trGenre = String(track?.genre || '').toLowerCase();
+    const isPartyCombo = /(vinahouse|bar|nightclub|quẩy|nightcore|festival|hyperpop|speed up|metal|doom|trap 808)/.test(cLabel);
+    const isSleepSadCombo = /(ngủ|đêm sâu 3h|dưới đáy biển|phòng ngủ|mưa rơi|trú mưa|hoài niệm|chữa lành|lắng đọng|âm ấm)/.test(cLabel);
+    const isSadCalmTrack = (vibe.mood === 'melancholy' || vibe.mood === 'intimate' || vibe.mood === 'nostalgia' || targetEng < 0.42 || /(ballad|acoustic|piano|ambient|lofi|lo-fi|jazz|indie)/.test(trGenre));
+    const isHighEnergyTrack = (targetEng > 0.72 || /(edm|house|vinahouse|dance|party|rock|metal|hyperpop|trap)/.test(trGenre));
+    const isRapRnbTrack = /(rap|hip.?hop|r&b|rnb|soul|viet.?rap)/.test(trGenre);
+
+    let score = (1.6 - dist) * 58;
+    if (isSadCalmTrack && isPartyCombo) score -= 44;
+    if (isHighEnergyTrack && isSleepSadCombo) score -= 34;
+    if (isRapRnbTrack && /(night drive|phố lên đèn|neon|bar lounge|mall 2h|học bài|sân thượng|xe mưa|8d|vinyl|cassette|đêm sâu|quán cà phê)/.test(cLabel)) score += 9;
+
+    const rawPref = Number(bucketPrefs[c.label] || 0);
+    score += Math.max(-12, Math.min(18, rawPref * 3.5)); // Capped learned preference bias
+    // V93: Adaptive taste learning from real listen/skip behavior
+    let tasteBias = 0;
+    try {
+      const tMap = JSON.parse(localStorage.getItem('noctune_combo_taste_v1') || '{}');
+      tasteBias = Math.max(-10, Math.min(14, Number(tMap[c.label] || 0) * 1.6));
+    } catch (e) {}
+    score += tasteBias;
+    score += ((seed + idx * 17) % 100) / 110; // Tiny deterministic tie-breaker (0..0.9)
+    if (c.label === lastRecommendedComboLabel) score -= 6; // Keep #1 best vibe in Top 3!
 
     return { combo: c, score, dist };
   });
@@ -21337,6 +22807,11 @@ function pickComboForTrack(track, profile) {
   const highPct = Math.round((profile?.high || 0) / 255 * 100);
   const stats = [`Vibe: ${describeVibeVector(vibe)}`, `Tin cậy: ${conf}`];
   if (todLabel) stats.push(todLabel);
+  try {
+    const tMap = JSON.parse(localStorage.getItem('noctune_combo_taste_v1') || '{}');
+    const tb = Number(tMap[chosen.label] || 0);
+    if (tb >= 1) stats.push(`Gu hợp: +${tb}`);
+  } catch (e) {}
   const moodVi = { bright:'Tươi sáng', melancholy:'Sâu lắng', intimate:'Chữa lành', nostalgia:'Hoài niệm', cinematic:'Điện ảnh', hazy:'Mơ màng', hype:'Sôi động', rage:'Thịnh nộ/Chiến đấu' };
   if (vibe.hasLyrics) {
     const mName = vibe.topMoods && vibe.topMoods[0] ? moodVi[vibe.topMoods[0]] : '';
@@ -23561,5 +25036,1290 @@ animate();
   } catch (e) {}
 })();
 </script>
+<button type="button" class="quick-jump-pill" id="quickJumpBtn" aria-label="Nhảy nhanh giữa Studio và Thư viện nhạc">↓ Thư viện</button>
+<script>
+/* ===== V77: MANUAL SMOOTH MODE (AUTO / ON / OFF) + MOBILE/iPAD QUICK-JUMP PILL ===== */
+(function() {
+  const PERF_KEY = 'noctune_perf_mode';
+  function detectAutoSoft() {
+    try {
+      const ua = navigator.userAgent || '';
+      const isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      const isAndroid = /Android/i.test(ua);
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const mem = navigator.deviceMemory || 0;
+      const cores = navigator.hardwareConcurrency || 0;
+      const isLowMid = (mem > 0 && mem <= 4) || (cores > 0 && cores <= 6);
+      const isMobileScreen = Math.min(window.screen.width || 9999, window.innerWidth || 9999) <= 760;
+      return (isTouch && (isLowMid || isMobileScreen)) || (isAndroid && isLowMid) || (isIOS && isMobileScreen);
+    } catch (e) { return false; }
+  }
+  function applyPerfMode(mode) {
+    const m = (mode === 'on' || mode === 'off') ? mode : 'auto';
+    try { localStorage.setItem(PERF_KEY, m); } catch (e) {}
+    const useSoft = (m === 'on') ? true : (m === 'off' ? false : detectAutoSoft());
+    document.body.classList.toggle('perf-soft', useSoft);
+    document.querySelectorAll('#perfModeBtns .perf-mode-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.perf === m);
+    });
+  }
+  let savedMode = 'auto';
+  try { savedMode = localStorage.getItem(PERF_KEY) || 'auto'; } catch (e) {}
+  applyPerfMode(savedMode);
+  document.querySelectorAll('#perfModeBtns .perf-mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      applyPerfMode(btn.dataset.perf);
+      const label = btn.dataset.perf === 'on' ? 'Bật (siêu mượt)' : (btn.dataset.perf === 'off' ? 'Tắt (full hiệu ứng)' : 'Auto theo máy');
+      if (typeof showToast === 'function') showToast('Chế độ mượt: ' + label);
+    });
+  });
+
+  // Quick-Jump Pill (Studio <-> Library) for 1-column Mobile & Tablet/iPad
+  const jumpBtn = document.getElementById('quickJumpBtn');
+  const ws = document.querySelector('.workspace');
+  const pl = document.querySelector('.playlist-panel');
+  const st = document.querySelector('.studio-panel');
+  if (jumpBtn && ws && pl && st) {
+    let atLibrary = false;
+    function syncJumpLabel() {
+      const plTop = pl.getBoundingClientRect().top;
+      atLibrary = plTop < (window.innerHeight * 0.55);
+      jumpBtn.textContent = atLibrary ? '↑ Studio' : '↓ Thư viện';
+    }
+    jumpBtn.addEventListener('click', () => {
+      if (atLibrary) {
+        st.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        pl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      setTimeout(syncJumpLabel, 450);
+    });
+    ws.addEventListener('scroll', syncJumpLabel, { passive: true });
+    window.addEventListener('scroll', syncJumpLabel, { passive: true });
+    syncJumpLabel();
+  }
+})();
+</script>
+
+<!-- V79: PHỐI KHÍ PRO GUIDE POPUP -->
+<div class="lab-guide-modal" id="labGuideModal" role="dialog" aria-modal="true" aria-labelledby="labGuideTitle">
+  <div class="lab-guide-dialog">
+    <div class="lab-guide-head">
+      <div>
+        <div class="lab-guide-title" id="labGuideTitle">📘 Hướng dẫn Phối khí Pro (9 khối DSP)</div>
+        <div class="lab-guide-sub">Giải thích ngắn gọn theo cảm nhận tai nghe — hợp cho cả người mới chỉnh lần đầu.</div>
+      </div>
+      <button type="button" class="lab-guide-close" id="labGuideClose" aria-label="Đóng hướng dẫn">×</button>
+    </div>
+    <div class="lab-guide-body">
+      <div class="lab-guide-tip">
+        <strong>Mẹo an toàn:</strong> Luôn giữ <strong>🛡️ Bảo vệ Vocal: BẬT</strong> để tự nâng nhẹ độ rõ lời (2.6 kHz) và dọn đục (320 Hz). Kéo từng thanh 1 nấc nhỏ (thử <strong>Độ rộng → Pre-Delay → Độ ấm</strong> trước), thấy rối tai thì bấm <strong>🔄 Đặt lại</strong> hoặc chọn 1 <strong>Combo bấm ăn ngay</strong>.
+      </div>
+      <div class="lab-guide-grid">
+        <div class="lab-guide-item">
+          <div class="lab-guide-item-title">1. HPF + Resonance (Q) <span>Filter</span></div>
+          <ul>
+            <li><strong>Cắt trầm (20–240 Hz):</strong> Gọt tiếng ù dưới đáy. Để <strong>40–80 Hz</strong> nghe bass gọn; trên 150 Hz thành chất radio cũ.</li>
+            <li><strong>Đỉnh Q:</strong> Tạo điểm nhấn ngay mép cắt. Để <strong>0.7–1.2</strong> tự nhiên nhất.</li>
+          </ul>
+        </div>
+        <div class="lab-guide-item">
+          <div class="lab-guide-item-title">2. Tube Saturation <span>Hài ấm</span></div>
+          <ul>
+            <li><strong>Độ ấm:</strong> Pha chất ampli đèn dày, nịnh tai. <strong>15–35%</strong> rất mượt; quá 60% bắt đầu xé nhẹ.</li>
+            <li><strong>Độ gắt:</strong> Mức xước của hài âm. Để <strong>1.5–2.5</strong> là êm.</li>
+          </ul>
+        </div>
+        <div class="lab-guide-item">
+          <div class="lab-guide-item-title">3. Mid / Side Matrix <span>Stereo</span></div>
+          <ul>
+            <li><strong>Độ rộng (Side):</strong> Mở không gian 2 bên tai nghe. <strong>120–145%</strong> thoáng rộng; 0% là mono.</li>
+            <li><strong>Mid (Giữa):</strong> Trục giữa chứa <strong>vocal &amp; kick</strong>. Hát bị chìm thì nhích <strong>105–120%</strong>.</li>
+          </ul>
+        </div>
+        <div class="lab-guide-item">
+          <div class="lab-guide-item-title">4. Ping-Pong Delay <span>Echo</span></div>
+          <ul>
+            <li><strong>Mix:</strong> Độ lớn tiếng nhại trái ↔ phải (<strong>10–22%</strong> vừa đẹp, có lọc ấm 4 kHz chống át lời).</li>
+            <li><strong>Time / Feedback:</strong> Khoảng cách nhịp nhại và độ dài đuôi vang.</li>
+          </ul>
+        </div>
+        <div class="lab-guide-item">
+          <div class="lab-guide-item-title">5. Reverb Pre-Delay <span>Tách Vocal</span></div>
+          <ul>
+            <li><strong>Pre-Delay (0–100ms):</strong> Độ trễ trước khi tiếng vang nở. Để <strong>25–55ms</strong> giúp lời hát rõ rồi vang mới theo sau.</li>
+            <li><strong>Rung nhẹ:</strong> Đây là nút âm lượng (<strong>Mix</strong>) của thẻ 6 <strong>Chorus / Flanger</strong> bên cạnh.</li>
+          </ul>
+        </div>
+        <div class="lab-guide-item">
+          <div class="lab-guide-item-title">6. Chorus / Flanger <span>Modulation</span></div>
+          <ul>
+            <li>Nhớ tăng <strong>Rung nhẹ</strong> ở thẻ 5 lên <strong>12–25%</strong> trước để nghe thấy hiệu ứng.</li>
+            <li><strong>Rate / Depth:</strong> Tốc độ và độ dày lớp lấp lánh (<strong>0.4–1.2 Hz</strong> trôi êm).</li>
+          </ul>
+        </div>
+        <div class="lab-guide-item">
+          <div class="lab-guide-item-title">7. Manual Compressor <span>Cân bằng</span></div>
+          <ul>
+            <li><strong>Threshold:</strong> Mốc bắt đầu ép đều (<strong>-18 → -12 dB</strong>).</li>
+            <li><strong>Ratio / Release:</strong> Để <strong>2.0:1 → 3.5:1</strong> và <strong>140–240ms</strong> giúp đoạn nhỏ/to ngang nhau mà không bẹp tiếng.</li>
+          </ul>
+        </div>
+        <div class="lab-guide-item">
+          <div class="lab-guide-item-title">8. Warm Tape Lo-Fi &amp; Sidechain <span>Retro / Pump</span></div>
+          <ul>
+            <li><strong>Warm Tape Lo-Fi:</strong> Mượt kiểu băng cassette nối tiếp (bỏ hoàn toàn lượng tử bậc thang gây rè &amp; lệch pha — kéo <strong>25–60%</strong> vẫn sạch vocal).</li>
+            <li><strong>Sidechain / Nhịp bơm:</strong> Tạo nhịp nhấp nhô kiểu EDM/club (<strong>20–40%</strong>, nhịp <strong>1.8–2.2 Hz</strong>).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== V78: PHỐI KHÍ PRO DSP ENGINE (PC-ONLY, SMART LEVEL-MATCH & VOCAL GUARD) ===== */
+(function() {
+  const LAB_KEY = 'noctune_fxlab_v1';
+  const LAB_DEF = {
+    vocalGuard: true,
+    hpf: 20, hpfQ: 0.7,
+    sat: 0, satDrive: 2.2,
+    width: 100, mid: 100,
+    delayMix: 0, delayTime: 320, delayFb: 32,
+    preDelay: 0,
+    chorusMix: 0, chorusRate: 1.2, chorusDepth: 40,
+    compThr: 0, compRatio: 1, compRel: 180,
+    crush: 0,
+    pumpDepth: 0, pumpRate: 2.0
+  };
+  let lab = Object.assign({}, LAB_DEF);
+  try {
+    const raw = localStorage.getItem(LAB_KEY);
+    if (raw) lab = Object.assign({}, LAB_DEF, JSON.parse(raw));
+  } catch (e) {}
+
+  function saveLab() {
+    try { localStorage.setItem(LAB_KEY, JSON.stringify(lab)); } catch (e) {}
+  }
+
+  function makeSatCurve(drive) {
+    const n = 2048, curve = new Float32Array(n);
+    const k = Math.max(0.6, Math.min(4.2, drive * 0.65 + 0.5));
+    const norm = Math.tanh(k) || 1;
+    for (let i = 0; i < n; i++) {
+      const x = (i * 2) / n - 1;
+      curve[i] = Math.tanh(x * k) / norm;
+    }
+    return curve;
+  }
+
+  function makeTapeCurve(drive) {
+    const n = 2048, curve = new Float32Array(n);
+    const k = Math.max(0.6, Math.min(2.8, drive));
+    const norm = Math.tanh(k) || 1;
+    for (let i = 0; i < n; i++) {
+      const x = (i * 2) / n - 1;
+      curve[i] = Math.tanh(x * k) / norm;
+    }
+    return curve;
+  }
+
+  window.__buildFxLabBus = function(ctx) {
+    const input = ctx.createGain();
+    const output = ctx.createGain();
+
+    // 1. HPF + Q
+    const hpf = ctx.createBiquadFilter();
+    hpf.type = 'highpass'; hpf.frequency.value = 20; hpf.Q.value = 0.7;
+
+    // 2. Soft Tube Saturation (v83: pre-padded series-safe gentle warmth)
+    const satDry = ctx.createGain(); satDry.gain.value = 1;
+    const satWet = ctx.createGain(); satWet.gain.value = 0;
+    const satPre = ctx.createGain(); satPre.gain.value = 0.78;
+    const satNode = ctx.createWaveShaper();
+    satNode.curve = makeSatCurve(lab.satDrive);
+    satNode.oversample = 'none';
+    const satComp = ctx.createGain(); satComp.gain.value = 1.08;
+    const satSum = ctx.createGain();
+
+    // 3. Warm Tape Lo-Fi (v83: 100% SERIES smooth rolloff + gentle tape saturation, ZERO staircase, ZERO phase clash)
+    const lofiLPF = ctx.createBiquadFilter();
+    lofiLPF.type = 'lowpass'; lofiLPF.frequency.value = 20000; lofiLPF.Q.value = 0.65;
+    const lofiHighShelf = ctx.createBiquadFilter();
+    lofiHighShelf.type = 'highshelf'; lofiHighShelf.frequency.value = 5500; lofiHighShelf.gain.value = 0;
+    const lofiWarmth = ctx.createBiquadFilter();
+    lofiWarmth.type = 'peaking'; lofiWarmth.frequency.value = 220; lofiWarmth.Q.value = 0.8; lofiWarmth.gain.value = 0;
+    const lofiSum = ctx.createGain();
+
+    // 4. Mid / Side Matrix (Stereo Width + Mid balance)
+    const msSplit = ctx.createChannelSplitter(2);
+    const msMerge = ctx.createChannelMerger(2);
+    const lToM = ctx.createGain(); lToM.gain.value = 0.5;
+    const rToM = ctx.createGain(); rToM.gain.value = 0.5;
+    const lToS = ctx.createGain(); lToS.gain.value = 0.5;
+    const rToS = ctx.createGain(); rToS.gain.value = -0.5;
+    const midGain = ctx.createGain(); midGain.gain.value = 1;
+    const sideGain = ctx.createGain(); sideGain.gain.value = 1;
+    const sNeg = ctx.createGain(); sNeg.gain.value = -1;
+    const msOut = ctx.createGain();
+
+    // 5. Chorus / Flanger Modulation
+    const chDry = ctx.createGain(); chDry.gain.value = 1;
+    const chWet = ctx.createGain(); chWet.gain.value = 0;
+    const chDelay = ctx.createDelay(0.08); chDelay.delayTime.value = 0.016;
+    const chLfo = ctx.createOscillator(); chLfo.type = 'sine'; chLfo.frequency.value = 1.2;
+    const chLfoG = ctx.createGain(); chLfoG.gain.value = 0.002;
+    chLfo.connect(chLfoG); chLfoG.connect(chDelay.delayTime); chLfo.start();
+    const chSum = ctx.createGain();
+
+    // 6. Ping-Pong Stereo Delay with warm 4kHz High-Cut so vocal stays clear
+    const dDry = ctx.createGain(); dDry.gain.value = 1;
+    const dWet = ctx.createGain(); dWet.gain.value = 0;
+    const dL = ctx.createDelay(1.0); dL.delayTime.value = 0.32;
+    const dR = ctx.createDelay(1.0); dR.delayTime.value = 0.32;
+    const dFbL = ctx.createGain(); dFbL.gain.value = 0.32;
+    const dFbR = ctx.createGain(); dFbR.gain.value = 0.32;
+    const dLP = ctx.createBiquadFilter(); dLP.type = 'lowpass'; dLP.frequency.value = 4000;
+    const dMerge = ctx.createChannelMerger(2);
+    const dSum = ctx.createGain();
+
+    // 7. Manual Compressor
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = 0; comp.ratio.value = 1; comp.attack.value = 0.018; comp.release.value = 0.18; comp.knee.value = 6;
+
+    // 8. Sidechain Pump
+    const pumpGain = ctx.createGain(); pumpGain.gain.value = 1;
+    const pumpLfo = ctx.createOscillator(); pumpLfo.type = 'sawtooth'; pumpLfo.frequency.value = 2.0;
+    const pumpLfoG = ctx.createGain(); pumpLfoG.gain.value = 0;
+    pumpLfo.connect(pumpLfoG); pumpLfoG.connect(pumpGain.gain); pumpLfo.start();
+
+    // 9. Vocal Guard (gentle anti-mud + clarity boost when heavy FX are on)
+    const vgMud = ctx.createBiquadFilter(); vgMud.type = 'peaking'; vgMud.frequency.value = 320; vgMud.Q.value = 1.1; vgMud.gain.value = 0;
+    const vgPres = ctx.createBiquadFilter(); vgPres.type = 'peaking'; vgPres.frequency.value = 2600; vgPres.Q.value = 1.0; vgPres.gain.value = 0;
+
+    // Wire graph cleanly (v83: zero phase-cancellation series Lo-Fi)
+    input.connect(hpf);
+    hpf.connect(satDry); satDry.connect(satSum);
+    hpf.connect(satPre); satPre.connect(satNode); satNode.connect(satComp); satComp.connect(satWet); satWet.connect(satSum);
+
+    satSum.connect(lofiLPF);
+    lofiLPF.connect(lofiHighShelf);
+    lofiHighShelf.connect(lofiWarmth);
+    lofiWarmth.connect(lofiSum);
+
+    lofiSum.connect(msSplit);
+    msSplit.connect(lToM, 0); msSplit.connect(rToM, 1);
+    lToM.connect(midGain); rToM.connect(midGain);
+    msSplit.connect(lToS, 0); msSplit.connect(rToS, 1);
+    lToS.connect(sideGain); rToS.connect(sideGain);
+    midGain.connect(msMerge, 0, 0); midGain.connect(msMerge, 0, 1);
+    sideGain.connect(msMerge, 0, 0);
+    sideGain.connect(sNeg); sNeg.connect(msMerge, 0, 1);
+    msMerge.connect(msOut);
+
+    msOut.connect(chDry); chDry.connect(chSum);
+    msOut.connect(chDelay); chDelay.connect(chWet); chWet.connect(chSum);
+
+    chSum.connect(dDry); dDry.connect(dSum);
+    chSum.connect(dLP); dLP.connect(dL);
+    dL.connect(dFbL); dFbL.connect(dR);
+    dR.connect(dFbR); dFbR.connect(dL);
+    dL.connect(dMerge, 0, 0); dR.connect(dMerge, 0, 1);
+    dMerge.connect(dWet); dWet.connect(dSum);
+
+    dSum.connect(comp);
+    comp.connect(pumpGain);
+    pumpGain.connect(vgMud);
+    vgMud.connect(vgPres);
+    vgPres.connect(output);
+
+    return {
+      ctx, input, output, hpf,
+      satDry, satWet, satNode,
+      lofiLPF, lofiHighShelf, lofiWarmth,
+      midGain, sideGain,
+      chDry, chWet, chLfo, chLfoG,
+      dDry, dWet, dL, dR, dFbL, dFbR,
+      comp, pumpGain, pumpLfo, pumpLfoG,
+      vgMud, vgPres
+    };
+  };
+
+  window.__applyFxLabParams = function() {
+    const n = window.__fxLabNodes;
+    if (!n) return;
+    const t = n.ctx.currentTime;
+    if (window.__fxLabBypassed) {
+      n.hpf.frequency.setTargetAtTime(20, t, 0.03);
+      n.hpf.Q.setTargetAtTime(0.7, t, 0.03);
+      n.satWet.gain.setTargetAtTime(0, t, 0.03);
+      n.satDry.gain.setTargetAtTime(1, t, 0.03);
+      if (n.lofiLPF) n.lofiLPF.frequency.setTargetAtTime(20000, t, 0.04);
+      if (n.lofiHighShelf) n.lofiHighShelf.gain.setTargetAtTime(0, t, 0.04);
+      if (n.lofiWarmth) n.lofiWarmth.gain.setTargetAtTime(0, t, 0.04);
+      n.midGain.gain.setTargetAtTime(1, t, 0.03);
+      n.sideGain.gain.setTargetAtTime(1, t, 0.03);
+      n.chWet.gain.setTargetAtTime(0, t, 0.03);
+      n.chDry.gain.setTargetAtTime(1, t, 0.03);
+      n.dWet.gain.setTargetAtTime(0, t, 0.03);
+      n.dDry.gain.setTargetAtTime(1, t, 0.03);
+      n.comp.threshold.setTargetAtTime(0, t, 0.03);
+      n.comp.ratio.setTargetAtTime(1, t, 0.03);
+      n.pumpGain.gain.setTargetAtTime(1, t, 0.03);
+      n.pumpLfoG.gain.setTargetAtTime(0, t, 0.03);
+      n.vgMud.gain.setTargetAtTime(0, t, 0.04);
+      n.vgPres.gain.setTargetAtTime(0, t, 0.04);
+      return;
+    }
+
+    n.hpf.frequency.setTargetAtTime(lab.hpf, t, 0.03);
+    n.hpf.Q.setTargetAtTime(lab.hpfQ, t, 0.03);
+
+    const sW = Math.max(0, Math.min(1, lab.sat / 100));
+    n.satWet.gain.setTargetAtTime(sW * 0.62, t, 0.04);
+    n.satDry.gain.setTargetAtTime(1 - sW * 0.58, t, 0.04);
+    if (sW > 0.01) n.satNode.curve = makeSatCurve(lab.satDrive);
+
+    const cW = Math.max(0, Math.min(1, lab.crush / 100));
+    if (n.lofiLPF) {
+      // Smooth exponential tape rolloff: 20kHz (bypassed feel) -> 3400Hz (warm nostalgic cassette, never harsh or crackly)
+      const fc = 20000 * Math.pow(3400 / 20000, cW);
+      n.lofiLPF.frequency.setTargetAtTime(fc, t, 0.05);
+    }
+    if (n.lofiHighShelf) {
+      n.lofiHighShelf.gain.setTargetAtTime(-7.5 * cW, t, 0.05);
+    }
+    if (n.lofiWarmth) {
+      n.lofiWarmth.gain.setTargetAtTime(2.6 * cW, t, 0.05);
+    }
+
+    n.midGain.gain.setTargetAtTime(lab.mid / 100, t, 0.04);
+    n.sideGain.gain.setTargetAtTime(lab.width / 100, t, 0.04);
+
+    const chM = lab.chorusMix / 100;
+    n.chWet.gain.setTargetAtTime(chM * 0.65, t, 0.04);
+    n.chDry.gain.setTargetAtTime(1 - chM * 0.28, t, 0.04);
+    n.chLfo.frequency.setTargetAtTime(lab.chorusRate, t, 0.04);
+    n.chLfoG.gain.setTargetAtTime((lab.chorusDepth / 100) * 0.0045, t, 0.04);
+
+    const dM = lab.delayMix / 100;
+    n.dWet.gain.setTargetAtTime(dM, t, 0.04);
+    n.dDry.gain.setTargetAtTime(1, t, 0.04);
+    n.dL.delayTime.setTargetAtTime(lab.delayTime / 1000, t, 0.04);
+    n.dR.delayTime.setTargetAtTime((lab.delayTime * 1.0) / 1000, t, 0.04);
+    const fb = Math.min(0.65, lab.delayFb / 100);
+    n.dFbL.gain.setTargetAtTime(fb, t, 0.04);
+    n.dFbR.gain.setTargetAtTime(fb, t, 0.04);
+
+    n.comp.threshold.setTargetAtTime(lab.compThr, t, 0.04);
+    n.comp.ratio.setTargetAtTime(Math.max(1, lab.compRatio), t, 0.04);
+    n.comp.release.setTargetAtTime(lab.compRel / 1000, t, 0.04);
+
+    const pD = (lab.pumpDepth / 100) * 0.36;
+    n.pumpGain.gain.setTargetAtTime(1 - pD * 0.45, t, 0.04);
+    n.pumpLfo.frequency.setTargetAtTime(lab.pumpRate, t, 0.04);
+    n.pumpLfoG.gain.setTargetAtTime(pD, t, 0.04);
+
+    // Apply Pre-Delay hint to reverb wet bus if available
+    if (typeof preDelayNode !== 'undefined' && preDelayNode) {
+      try { preDelayNode.delayTime.setTargetAtTime(lab.preDelay / 1000, t, 0.04); } catch (e) {}
+    }
+
+    // Vocal Guard: automatically keep vocal crisp over heavy beat FX
+    const fxLoad = (lab.sat + lab.delayMix + lab.chorusMix + lab.crush + lab.pumpDepth) / 100;
+    const vgActive = lab.vocalGuard && fxLoad > 0.05;
+    n.vgMud.gain.setTargetAtTime(vgActive ? Math.max(-2.6, -1.2 * Math.min(2, fxLoad)) : 0, t, 0.05);
+    n.vgPres.gain.setTargetAtTime(vgActive ? Math.min(2.8, 1.4 + fxLoad * 0.7) : 0, t, 0.05);
+  };
+
+  function bindRange(id, key, fmt) {
+    const el = document.getElementById(id);
+    const vl = document.getElementById(id + 'Val');
+    if (!el) return;
+    el.value = lab[key];
+    if (vl) vl.textContent = fmt(lab[key]);
+    el.addEventListener('input', () => {
+      lab[key] = parseFloat(el.value);
+      if (vl) vl.textContent = fmt(lab[key]);
+      saveLab();
+      if (typeof window.__applyFxLabParams === 'function') window.__applyFxLabParams();
+    });
+  }
+
+  function syncLabUI() {
+    bindRange('labHpf', 'hpf', v => Math.round(v) + ' Hz');
+    bindRange('labHpfQ', 'hpfQ', v => Number(v).toFixed(1));
+    bindRange('labSat', 'sat', v => Math.round(v) + '%');
+    bindRange('labSatDrive', 'satDrive', v => Number(v).toFixed(1));
+    bindRange('labWidth', 'width', v => Math.round(v) + '%');
+    bindRange('labMid', 'mid', v => Math.round(v) + '%');
+    bindRange('labDelayMix', 'delayMix', v => Math.round(v) + '%');
+    bindRange('labDelayTime', 'delayTime', v => Math.round(v) + 'ms');
+    bindRange('labDelayFb', 'delayFb', v => Math.round(v) + '%');
+    bindRange('labPreDelay', 'preDelay', v => Math.round(v) + 'ms');
+    bindRange('labChorusMix', 'chorusMix', v => Math.round(v) + '%');
+    bindRange('labChorusRate', 'chorusRate', v => Number(v).toFixed(1) + 'Hz');
+    bindRange('labChorusDepth', 'chorusDepth', v => Math.round(v) + '%');
+    bindRange('labCompThr', 'compThr', v => Math.round(v) + ' dB');
+    bindRange('labCompRatio', 'compRatio', v => Number(v).toFixed(1) + ':1');
+    bindRange('labCompRel', 'compRel', v => Math.round(v) + 'ms');
+    bindRange('labCrush', 'crush', v => Math.round(v) + '%');
+    bindRange('labPumpDepth', 'pumpDepth', v => Math.round(v) + '%');
+    bindRange('labPumpRate', 'pumpRate', v => Number(v).toFixed(1) + 'Hz');
+
+    const vgBtn = document.getElementById('labVocalGuardBtn');
+    if (vgBtn) {
+      vgBtn.classList.toggle('active', !!lab.vocalGuard);
+      vgBtn.textContent = lab.vocalGuard ? '🛡️ Bảo vệ Vocal: BẬT' : '🛡️ Bảo vệ Vocal: TẮT';
+    }
+  }
+
+  document.getElementById('labVocalGuardBtn')?.addEventListener('click', () => {
+    lab.vocalGuard = !lab.vocalGuard;
+    saveLab();
+    syncLabUI();
+    if (typeof window.__applyFxLabParams === 'function') window.__applyFxLabParams();
+    if (typeof showToast === 'function') showToast(lab.vocalGuard ? 'Đã bật Bảo vệ Vocal 🛡️' : 'Đã tắt Bảo vệ Vocal');
+  });
+
+  document.getElementById('labResetBtn')?.addEventListener('click', () => {
+    lab = Object.assign({}, LAB_DEF);
+    saveLab();
+    const pairs = [
+      ['labHpf','hpf',v=>Math.round(v)+' Hz'],['labHpfQ','hpfQ',v=>Number(v).toFixed(1)],
+      ['labSat','sat',v=>Math.round(v)+'%'],['labSatDrive','satDrive',v=>Number(v).toFixed(1)],
+      ['labWidth','width',v=>Math.round(v)+'%'],['labMid','mid',v=>Math.round(v)+'%'],
+      ['labDelayMix','delayMix',v=>Math.round(v)+'%'],['labDelayTime','delayTime',v=>Math.round(v)+'ms'],
+      ['labDelayFb','delayFb',v=>Math.round(v)+'%'],['labPreDelay','preDelay',v=>Math.round(v)+'ms'],
+      ['labChorusMix','chorusMix',v=>Math.round(v)+'%'],['labChorusRate','chorusRate',v=>Number(v).toFixed(1)+'Hz'],
+      ['labChorusDepth','chorusDepth',v=>Math.round(v)+'%'],['labCompThr','compThr',v=>Math.round(v)+' dB'],
+      ['labCompRatio','compRatio',v=>Number(v).toFixed(1)+':1'],['labCompRel','compRel',v=>Math.round(v)+'ms'],
+      ['labCrush','crush',v=>Math.round(v)+'%'],['labPumpDepth','pumpDepth',v=>Math.round(v)+'%'],
+      ['labPumpRate','pumpRate',v=>Number(v).toFixed(1)+'Hz']
+    ];
+    const _prevR = {}, _nextR = {};
+    pairs.forEach(([id,k,f])=>{
+      const el=document.getElementById(id), vl=document.getElementById(id+'Val');
+      if(el) { _prevR[id]=parseFloat(el.value); _nextR[id]=Number(lab[k]); }
+      if(vl) vl.textContent=f(lab[k]);
+    });
+    if (typeof window.__animateLabSlidersFromSnapshot === 'function') {
+      window.__animateLabSlidersFromSnapshot(_prevR, _nextR, 280);
+    } else {
+      pairs.forEach(([id,k])=>{ const el=document.getElementById(id); if(el) el.value=lab[k]; });
+    }
+    const vgBtn = document.getElementById('labVocalGuardBtn');
+    if (vgBtn) { vgBtn.classList.add('active'); vgBtn.textContent = '🛡️ Bảo vệ Vocal: BẬT'; }
+    if (typeof window.__applyFxLabParams === 'function') window.__applyFxLabParams();
+    if (typeof showToast === 'function') showToast('Đã đặt lại Phối khí Pro về mặc định ✓');
+  });
+
+  const LAB_PAIRS = [
+    ['labHpf','hpf',v=>Math.round(v)+' Hz'],['labHpfQ','hpfQ',v=>Number(v).toFixed(1)],
+    ['labSat','sat',v=>Math.round(v)+'%'],['labSatDrive','satDrive',v=>Number(v).toFixed(1)],
+    ['labWidth','width',v=>Math.round(v)+'%'],['labMid','mid',v=>Math.round(v)+'%'],
+    ['labDelayMix','delayMix',v=>Math.round(v)+'%'],['labDelayTime','delayTime',v=>Math.round(v)+'ms'],
+    ['labDelayFb','delayFb',v=>Math.round(v)+'%'],['labPreDelay','preDelay',v=>Math.round(v)+'ms'],
+    ['labChorusMix','chorusMix',v=>Math.round(v)+'%'],['labChorusRate','chorusRate',v=>Number(v).toFixed(1)+'Hz'],
+    ['labChorusDepth','chorusDepth',v=>Math.round(v)+'%'],['labCompThr','compThr',v=>Math.round(v)+' dB'],
+    ['labCompRatio','compRatio',v=>Number(v).toFixed(1)+':1'],['labCompRel','compRel',v=>Math.round(v)+'ms'],
+    ['labCrush','crush',v=>Math.round(v)+'%'],['labPumpDepth','pumpDepth',v=>Math.round(v)+'%'],
+    ['labPumpRate','pumpRate',v=>Number(v).toFixed(1)+'Hz']
+  ];
+
+  const LAB_PRESETS = {
+    flat: { label: 'Mặc định', vals: {} },
+    vocalWide: {
+      label: 'Vocal nổi & Rộng',
+      vals: { hpf: 45, hpfQ: 0.7, sat: 15, satDrive: 2.0, width: 130, mid: 112, preDelay: 35 }
+    },
+    ballad: {
+      label: 'Ballad bay bổng',
+      vals: { sat: 22, satDrive: 2.0, preDelay: 45, delayMix: 14, delayTime: 380, delayFb: 30, chorusMix: 12, chorusRate: 0.6, chorusDepth: 30 }
+    },
+    balanced: {
+      label: 'Đều tiếng',
+      vals: { mid: 108, compThr: -16, compRatio: 2.5, compRel: 180 }
+    },
+    lofi: {
+      label: 'Lo-Fi hoài niệm',
+      vals: { hpf: 65, hpfQ: 0.7, sat: 18, satDrive: 1.4, width: 94, mid: 108, preDelay: 25, crush: 32 }
+    },
+    tightBass: {
+      label: 'Bass gọn & Sạch',
+      vals: { hpf: 55, hpfQ: 1.0, sat: 18, satDrive: 2.2, width: 118, mid: 106, compThr: -14, compRatio: 2.0, compRel: 160 }
+    },
+    clubPump: {
+      label: 'Club Pump nhẹ',
+      vals: { hpf: 42, hpfQ: 0.8, sat: 14, width: 136, compThr: -15, compRatio: 2.5, compRel: 160, pumpDepth: 28, pumpRate: 2.0 }
+    },
+    asmr: {
+      label: 'ASMR sát tai',
+      vals: { hpf: 30, width: 150, mid: 114, preDelay: 28, chorusMix: 10, chorusRate: 0.4, chorusDepth: 24 }
+    }
+  };
+
+  function refreshLabSlidersFromState(animate) {
+    const prevVals = {};
+    const nextVals = {};
+    LAB_PAIRS.forEach(([id, k, f]) => {
+      const el = document.getElementById(id), vl = document.getElementById(id + 'Val');
+      if (el) {
+        prevVals[id] = parseFloat(el.value);
+        nextVals[id] = Number(lab[k]);
+        if (!animate || typeof window.__animateLabSlidersFromSnapshot !== 'function') {
+          el.value = lab[k];
+        }
+      }
+      if (vl) vl.textContent = f(lab[k]);
+    });
+    if (animate && typeof window.__animateLabSlidersFromSnapshot === 'function') {
+      window.__animateLabSlidersFromSnapshot(prevVals, nextVals, 280);
+    }
+  }
+
+  function clearActivePreset() {
+    document.querySelectorAll('.lab-preset-chip').forEach(b => b.classList.remove('active'));
+  }
+
+  function syncActivePreset() {
+    let matched = null;
+    for (const [key, p] of Object.entries(LAB_PRESETS)) {
+      const target = Object.assign({}, LAB_DEF, p.vals);
+      let ok = true;
+      for (const [, k] of LAB_PAIRS) {
+        if (Math.abs(Number(lab[k]) - Number(target[k])) > 0.05) { ok = false; break; }
+      }
+      if (ok) { matched = key; break; }
+    }
+    document.querySelectorAll('.lab-preset-chip').forEach(b => {
+      b.classList.toggle('active', b.dataset.labPreset === matched);
+    });
+  }
+
+  document.querySelectorAll('.lab-preset-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.labPreset;
+      const preset = LAB_PRESETS[key];
+      if (!preset) return;
+      const keepGuard = lab.vocalGuard;
+      lab = Object.assign({}, LAB_DEF, preset.vals, { vocalGuard: keepGuard });
+      saveLab();
+      refreshLabSlidersFromState(true);
+      syncActivePreset();
+      if (typeof window.__applyFxLabParams === 'function') window.__applyFxLabParams();
+      if (typeof showToast === 'function') showToast('Đã áp combo: ' + preset.label + ' ✓');
+    });
+  });
+
+  // Clear preset pill highlight when user manually tweaks any slider
+  LAB_PAIRS.forEach(([id]) => {
+    document.getElementById(id)?.addEventListener('input', syncActivePreset);
+  });
+
+  // Keep preset highlight synced when user hits Reset
+  document.getElementById('labResetBtn')?.addEventListener('click', syncActivePreset);
+
+  // Guide Modal wiring (v80: modal lives in DOM before script + lazy lookup)
+  const getGuideModal = () => document.getElementById('labGuideModal');
+  const openGuide = () => {
+    const m = getGuideModal();
+    if (m) m.classList.add('open');
+  };
+  const closeGuide = () => {
+    const m = getGuideModal();
+    if (m) m.classList.remove('open');
+  };
+  document.getElementById('labGuideBtn')?.addEventListener('click', openGuide);
+  document.getElementById('labGuideClose')?.addEventListener('click', closeGuide);
+  getGuideModal()?.addEventListener('click', (e) => {
+    if (e.target === getGuideModal()) closeGuide();
+  });
+  document.addEventListener('keydown', (e) => {
+    const m = getGuideModal();
+    if (e.key === 'Escape' && m && m.classList.contains('open')) closeGuide();
+  });
+
+  syncLabUI();
+  syncActivePreset();
+})();
+</script>
+
+
+
+<script>
+/* ===== V84: 10-BAND EQ SUITE (SVG CURVE, AUTO-PREAMP, A/B BYPASS, 3 CUSTOM SLOTS) ===== */
+(function() {
+  const PREAMP_KEY = 'noctune_eq_preamp_v1';
+  const SLOTS_KEY = 'noctune_eq_slots_v1';
+
+  window.__eqBypassed = false;
+  window.__eqAutoPreamp = true;
+  try {
+    const pv = localStorage.getItem(PREAMP_KEY);
+    if (pv === '0' || pv === 'false') window.__eqAutoPreamp = false;
+  } catch (e) {}
+
+  function getSlots() {
+    try {
+      const raw = localStorage.getItem(SLOTS_KEY);
+      const arr = raw ? JSON.parse(raw) : null;
+      if (Array.isArray(arr) && arr.length === 3) return arr;
+    } catch (e) {}
+    return [null, null, null];
+  }
+  function saveSlots(arr) {
+    try { localStorage.setItem(SLOTS_KEY, JSON.stringify(arr)); } catch (e) {}
+  }
+
+  window.__updateEqCurve = function() {
+    const pathEl = document.getElementById('eqCurvePath');
+    const areaEl = document.getElementById('eqCurveArea');
+    if (!pathEl || !areaEl || !state || !Array.isArray(state.eq)) return;
+    const pts = state.eq.map((v, i) => {
+      const x = 50 + i * 100; // center of each of 10 columns across 0..1000
+      const clamped = Math.max(-12, Math.min(12, Number(v) || 0));
+      const y = 56 - (clamped / 12) * 44; // 12..100 within 112px height
+      return [x, y];
+    });
+    // Smooth quadratic bezier curve
+    let d = `M ${pts[0][0]} ${pts[0][1].toFixed(1)}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const mx = (pts[i][0] + pts[i + 1][0]) / 2;
+      const my = (pts[i][1] + pts[i + 1][1]) / 2;
+      if (i === 0) {
+        d += ` Q ${pts[i][0]} ${pts[i][1].toFixed(1)}, ${mx.toFixed(1)} ${my.toFixed(1)}`;
+      } else {
+        d += ` T ${mx.toFixed(1)} ${my.toFixed(1)}`;
+      }
+    }
+    const last = pts[pts.length - 1];
+    d += ` T ${last[0]} ${last[1].toFixed(1)}`;
+    pathEl.setAttribute('d', d);
+    areaEl.setAttribute('d', `${d} L ${last[0]} 112 L ${pts[0][0]} 112 Z`);
+  };
+
+  window.__syncEqPresetActive = function() {
+    if (!state || !Array.isArray(state.eq) || typeof EQ_PRESETS === 'undefined') return;
+    let matched = null;
+    for (const [key, arr] of Object.entries(EQ_PRESETS)) {
+      if (arr.length === state.eq.length && arr.every((v, i) => v === (state.eq[i] || 0))) {
+        matched = key; break;
+      }
+    }
+    document.querySelectorAll('[data-eqpreset]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.eqpreset === matched);
+    });
+  };
+
+  function syncEqToolsUI() {
+    const preBtn = document.getElementById('eqAutoPreampBtn');
+    if (preBtn) {
+      preBtn.classList.toggle('active', window.__eqAutoPreamp);
+      preBtn.textContent = window.__eqAutoPreamp ? '🛡️ Preamp: BẬT' : '🛡️ Preamp: TẮT';
+    }
+    const abBtn = document.getElementById('eqBypassBtn');
+    const stage = document.getElementById('eqStage');
+    if (abBtn) {
+      abBtn.classList.toggle('bypassed', window.__eqBypassed);
+      abBtn.textContent = window.__eqBypassed ? 'A/B: Nguyên bản' : 'A/B: EQ BẬT';
+    }
+    if (stage) stage.classList.toggle('eq-bypassed', window.__eqBypassed);
+
+    const slots = getSlots();
+    document.querySelectorAll('[data-eqslot-load]').forEach(btn => {
+      const idx = parseInt(btn.dataset.eqslotLoad, 10);
+      const has = Array.isArray(slots[idx]) && slots[idx].length === 10;
+      btn.classList.toggle('has-data', has);
+      btn.textContent = has ? `Slot ${idx + 1} ✓` : `Slot ${idx + 1}`;
+    });
+  }
+
+  document.getElementById('eqAutoPreampBtn')?.addEventListener('click', () => {
+    window.__eqAutoPreamp = !window.__eqAutoPreamp;
+    try { localStorage.setItem(PREAMP_KEY, window.__eqAutoPreamp ? '1' : '0'); } catch (e) {}
+    syncEqToolsUI();
+    if (typeof applyAudioParams === 'function') applyAudioParams();
+    if (typeof showToast === 'function') showToast(window.__eqAutoPreamp ? 'Đã bật Auto-Preamp bù ngưỡng 🛡️' : 'Đã tắt Auto-Preamp');
+  });
+
+  document.getElementById('eqBypassBtn')?.addEventListener('click', () => {
+    window.__eqBypassed = !window.__eqBypassed;
+    syncEqToolsUI();
+    if (typeof applyAudioParams === 'function') applyAudioParams();
+    if (typeof showToast === 'function') showToast(window.__eqBypassed ? 'A/B: Đang nghe Nguyên bản (tắt EQ)' : 'A/B: Đã bật lại EQ ✓');
+  });
+
+  document.querySelectorAll('[data-eqslot-save]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.dataset.eqslotSave, 10);
+      const slots = getSlots();
+      slots[idx] = [...state.eq];
+      saveSlots(slots);
+      syncEqToolsUI();
+      if (typeof showToast === 'function') showToast(`Đã lưu EQ hiện tại vào Slot ${idx + 1} 💾`);
+    });
+  });
+
+  document.querySelectorAll('[data-eqslot-load]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.dataset.eqslotLoad, 10);
+      const slots = getSlots();
+      if (!Array.isArray(slots[idx]) || slots[idx].length !== 10) {
+        if (typeof showToast === 'function') showToast(`Slot ${idx + 1} đang trống — bấm 💾 để lưu`);
+        return;
+      }
+      state.eq = [...slots[idx]];
+      window.__eqBypassed = false;
+      syncEqToolsUI();
+      if (typeof renderEQ === 'function') renderEQ();
+      if (typeof applyAudioParams === 'function') applyAudioParams();
+      if (typeof showToast === 'function') showToast(`Đã nạp EQ từ Slot ${idx + 1} ✓`);
+    });
+  });
+
+  // Initial sync
+  syncEqToolsUI();
+  if (typeof window.__updateEqCurve === 'function') window.__updateEqCurve();
+  if (typeof window.__syncEqPresetActive === 'function') window.__syncEqPresetActive();
+})();
+</script>
+
+
+<script>
+/* ===== V85: SMOOTH SLIDER GLIDE ANIMATION (EQ 10-BAND + PHỐI KHÍ PRO) ===== */
+(function() {
+  const prefersReduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+
+  function paintRangeFill(el) {
+    if (!el) return;
+    const parsedMin = parseFloat(el.min);
+    const parsedMax = parseFloat(el.max);
+    const min = Number.isFinite(parsedMin) ? parsedMin : 0;
+    const max = Number.isFinite(parsedMax) ? parsedMax : 100;
+    const val = parseFloat(el.value);
+    const pct = max > min ? Math.max(0, Math.min(100, ((val - min) / (max - min)) * 100)) : 0;
+    el.style.background = `linear-gradient(90deg, var(--dyn-accent, #edd074) 0%, var(--dyn-accent, #edd074) ${pct.toFixed(1)}%, rgba(255,255,255,0.14) ${pct.toFixed(1)}%, rgba(255,255,255,0.14) 100%)`;
+  }
+
+  function paintAllLabFills() {
+    document.querySelectorAll('#tab-lab input[type="range"].gold-slider').forEach(paintRangeFill);
+  }
+
+  // Paint fills live while dragging in FX Lab
+  document.addEventListener('input', (e) => {
+    const t = e.target;
+    if (t && t.matches && t.matches('#tab-lab input[type="range"].gold-slider')) {
+      paintRangeFill(t);
+    }
+  });
+
+  // Smoothly animate EQ 10-band sliders + SVG curve when clicking preset or slot
+  let eqAnimId = 0;
+  window.__animateEqTo = function(targetEq, dur = 260) {
+    if (!Array.isArray(targetEq) || targetEq.length !== 10 || typeof state === 'undefined') return;
+    if (eqAnimId) cancelAnimationFrame(eqAnimId);
+    if (prefersReduced()) {
+      state.eq = [...targetEq];
+      if (typeof renderEQ === 'function') renderEQ();
+      if (typeof applyAudioParams === 'function') applyAudioParams();
+      return;
+    }
+    const startEq = [...state.eq];
+    const t0 = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / dur);
+      const e = easeOutCubic(p);
+      for (let i = 0; i < 10; i++) {
+        const v = startEq[i] + (targetEq[i] - startEq[i]) * e;
+        state.eq[i] = p < 1 ? v : targetEq[i];
+        const sl = document.querySelector(`input.eq-vert[data-eq="${i}"]`);
+        const vl = document.getElementById(`eqv_${i}`);
+        if (sl) sl.value = state.eq[i].toFixed(2);
+        if (vl) {
+          const r = Math.round(state.eq[i]);
+          vl.textContent = (r > 0 ? '+' : '') + r;
+        }
+      }
+      if (typeof window.__updateEqCurve === 'function') window.__updateEqCurve();
+      if (typeof applyAudioParams === 'function') applyAudioParams();
+      if (p < 1) {
+        eqAnimId = requestAnimationFrame(step);
+      } else {
+        eqAnimId = 0;
+        if (typeof window.__syncEqPresetActive === 'function') window.__syncEqPresetActive();
+      }
+    };
+    eqAnimId = requestAnimationFrame(step);
+  };
+
+  // Smoothly glide all FX Lab sliders when clicking a combo chip or Reset
+  let labAnimId = 0;
+  window.__animateLabSlidersFromSnapshot = function(prevVals, nextVals, dur = 280) {
+    const keys = Object.keys(nextVals || {});
+    if (!keys.length) return;
+    if (labAnimId) cancelAnimationFrame(labAnimId);
+    if (prefersReduced()) {
+      keys.forEach(id => { const el = document.getElementById(id); if (el) el.value = nextVals[id]; });
+      paintAllLabFills();
+      return;
+    }
+    const t0 = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - t0) / dur);
+      const e = easeOutCubic(p);
+      keys.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const a = prevVals[id];
+        const b = nextVals[id];
+        if (!Number.isFinite(a) || !Number.isFinite(b) || Math.abs(b - a) < 0.001) {
+          paintRangeFill(el);
+          return;
+        }
+        const cur = a + (b - a) * e;
+        el.value = cur;
+        paintRangeFill(el);
+      });
+      if (p < 1) {
+        labAnimId = requestAnimationFrame(step);
+      } else {
+        labAnimId = 0;
+        keys.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) { el.value = nextVals[id]; paintRangeFill(el); }
+        });
+      }
+    };
+    labAnimId = requestAnimationFrame(step);
+  };
+
+  function snapshotLabSliders() {
+    const snap = {};
+    document.querySelectorAll('#tab-lab input[type="range"].gold-slider').forEach(el => {
+      snap[el.id] = parseFloat(el.value);
+    });
+    return snap;
+  }
+
+  // Capture-phase hook for FX Lab preset chips & reset button so animation starts cleanly from old positions
+  document.addEventListener('click', (e) => {
+
+    const eqBtn = e.target.closest && e.target.closest('[data-eqpreset]');
+    if (eqBtn && typeof EQ_PRESETS !== 'undefined' && EQ_PRESETS[eqBtn.dataset.eqpreset]) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.__animateEqTo(EQ_PRESETS[eqBtn.dataset.eqpreset], 260);
+    }
+  }, true);
+
+  // Also animate custom EQ slot load gracefully
+  document.addEventListener('click', (e) => {
+    const slotBtn = e.target.closest && e.target.closest('[data-eqslot-load]');
+    if (!slotBtn) return;
+    try {
+      const idx = parseInt(slotBtn.dataset.eqslotLoad, 10);
+      const raw = localStorage.getItem('noctune_eq_slots_v1');
+      const arr = raw ? JSON.parse(raw) : null;
+      if (Array.isArray(arr) && Array.isArray(arr[idx]) && arr[idx].length === 10) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        window.__eqBypassed = false;
+        const abBtn = document.getElementById('eqBypassBtn');
+        const stage = document.getElementById('eqStage');
+        if (abBtn) { abBtn.classList.remove('bypassed'); abBtn.textContent = 'A/B: EQ BẬT'; }
+        if (stage) stage.classList.remove('eq-bypassed');
+        window.__animateEqTo(arr[idx], 260);
+        if (typeof showToast === 'function') showToast(`Đã nạp EQ từ Slot ${idx + 1} ✓`);
+      }
+    } catch (err) {}
+  }, true);
+
+  // Initial paint for FX Lab slider fills
+  paintAllLabFills();
+  // Repaint when switching into tab-lab
+  document.querySelectorAll('[data-tab="lab"]').forEach(btn => {
+    btn.addEventListener('click', () => requestAnimationFrame(paintAllLabFills));
+  });
+})();
+</script>
+
+
+
+<!-- V93: IN-PAGE NCT1 COMBO SHARE MODAL -->
+<div class="lab-guide-modal" id="nctCodeModal" role="dialog" aria-modal="true" aria-labelledby="nctCodeTitle">
+  <div class="lab-guide-dialog" style="width:min(520px,92vw);max-height:70vh;">
+    <div class="lab-guide-head">
+      <div>
+        <div class="lab-guide-title" id="nctCodeTitle">📋 Mã chia sẻ Combo (NCT1)</div>
+        <div class="lab-guide-sub" id="nctCodeSub">Copy hoặc dán chuỗi mã ngắn gồm Kết cấu + Không gian + EQ + Phối khí Pro.</div>
+      </div>
+      <button type="button" class="lab-guide-close" id="nctCodeClose" aria-label="Đóng">×</button>
+    </div>
+    <div class="lab-guide-body" style="gap:10px;">
+      <textarea id="nctCodeInput" rows="4" spellcheck="false" style="width:100%;border-radius:10px;border:1px solid rgba(237,208,116,0.28);background:rgba(7,10,16,0.85);color:#f3dc92;padding:10px;font-family:ui-monospace,monospace;font-size:11.5px;resize:vertical;outline:none;" placeholder="Dán mã bắt đầu bằng NCT1:..."></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="pl-small-btn" id="nctCodeCancelBtn">Đóng</button>
+        <button type="button" class="pl-small-btn share-code-btn" id="nctCodeActionBtn" style="background:rgba(56,189,248,0.18)!important;">Áp dụng</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== V93: TASTE LEARNING, LAB A/B & 3 SLOTS, DEVICE PROFILES, CIRC STYLES, SHARE CODE, HEALTH, SPLASH TOGGLE ===== */
+(function() {
+  const LAB_KEY = 'noctune_fxlab_v1';
+  const LAB_SLOTS_KEY = 'noctune_fxlab_slots_v1';
+  const DEV_KEY = 'noctune_dev_profiles_v1';
+  const TASTE_KEY = 'noctune_combo_taste_v1';
+  const CIRC_STYLE_KEY = 'noctune_circ_style_v1';
+  const SPLASH_KEY = 'noctune_splash_enabled';
+
+  // ---- 1.1 Taste Learning Helper ----
+  window.__recordComboTaste = function(label, delta) {
+    if (!label) return;
+    try {
+      const m = JSON.parse(localStorage.getItem(TASTE_KEY) || '{}');
+      const cur = Number(m[label] || 0);
+      m[label] = Math.max(-8, Math.min(12, cur + delta));
+      localStorage.setItem(TASTE_KEY, JSON.stringify(m));
+    } catch (e) {}
+  };
+  // Track completed listening gently every 45s of active playback
+  let lastTasteTs = 0;
+  setInterval(() => {
+    try {
+      if (document.hidden) return;
+      const d = (typeof decks !== 'undefined' && decks[activeDeckIdx]) ? decks[activeDeckIdx] : null;
+      if (!d || !d.el || d.el.paused || d.el.currentTime < 45) return;
+      const now = Date.now();
+      if (now - lastTasteTs < 90000) return;
+      if (typeof lastRecommendedComboLabel === 'string' && lastRecommendedComboLabel) {
+        lastTasteTs = now;
+        window.__recordComboTaste(lastRecommendedComboLabel, 1);
+      }
+    } catch (e) {}
+  }, 15000);
+
+  // ---- 2A. FX Lab A/B Bypass + 3 Custom Slots ----
+  window.__fxLabBypassed = false;
+  const LAB_IDS = [
+    ['labHpf','hpf',v=>Math.round(v)+' Hz'],['labHpfQ','hpfQ',v=>Number(v).toFixed(1)],
+    ['labSat','sat',v=>Math.round(v)+'%'],['labSatDrive','satDrive',v=>Number(v).toFixed(1)],
+    ['labWidth','width',v=>Math.round(v)+'%'],['labMid','mid',v=>Math.round(v)+'%'],
+    ['labDelayMix','delayMix',v=>Math.round(v)+'%'],['labDelayTime','delayTime',v=>Math.round(v)+'ms'],
+    ['labDelayFb','delayFb',v=>Math.round(v)+'%'],['labPreDelay','preDelay',v=>Math.round(v)+'ms'],
+    ['labChorusMix','chorusMix',v=>Math.round(v)+'%'],['labChorusRate','chorusRate',v=>Number(v).toFixed(1)+'Hz'],
+    ['labChorusDepth','chorusDepth',v=>Math.round(v)+'%'],['labCompThr','compThr',v=>Math.round(v)+' dB'],
+    ['labCompRatio','compRatio',v=>Number(v).toFixed(1)+':1'],['labCompRel','compRel',v=>Math.round(v)+'ms'],
+    ['labCrush','crush',v=>Math.round(v)+'%'],['labPumpDepth','pumpDepth',v=>Math.round(v)+'%'],
+    ['labPumpRate','pumpRate',v=>Number(v).toFixed(1)+'Hz']
+  ];
+  function getLabObj() {
+    try { return JSON.parse(localStorage.getItem(LAB_KEY) || '{}'); } catch (e) { return {}; }
+  }
+  function getLabSlots() {
+    try {
+      const a = JSON.parse(localStorage.getItem(LAB_SLOTS_KEY) || 'null');
+      if (Array.isArray(a) && a.length === 3) return a;
+    } catch (e) {}
+    return [null, null, null];
+  }
+  function syncLabSlotsUI() {
+    const slots = getLabSlots();
+    document.querySelectorAll('[data-labslot-load]').forEach(btn => {
+      const i = parseInt(btn.dataset.labslotLoad, 10);
+      const has = slots[i] && typeof slots[i] === 'object';
+      btn.classList.toggle('has-data', !!has);
+      btn.textContent = has ? `Slot ${i + 1} ✓` : `Slot ${i + 1}`;
+    });
+  }
+  document.getElementById('labBypassBtn')?.addEventListener('click', (e) => {
+    window.__fxLabBypassed = !window.__fxLabBypassed;
+    e.currentTarget.classList.toggle('bypassed', window.__fxLabBypassed);
+    e.currentTarget.textContent = window.__fxLabBypassed ? 'A/B: Tắt FX' : 'A/B: FX BẬT';
+    if (typeof window.__applyFxLabParams === 'function') window.__applyFxLabParams();
+    if (typeof showToast === 'function') showToast(window.__fxLabBypassed ? 'A/B: Đang tắt nhanh Phối khí Pro' : 'A/B: Đã bật lại Phối khí Pro ✓');
+  });
+  document.querySelectorAll('[data-labslot-save]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const i = parseInt(btn.dataset.labslotSave, 10);
+      const snap = {};
+      LAB_IDS.forEach(([id, k]) => {
+        const el = document.getElementById(id);
+        if (el) snap[k] = parseFloat(el.value);
+      });
+      const slots = getLabSlots();
+      slots[i] = snap;
+      try { localStorage.setItem(LAB_SLOTS_KEY, JSON.stringify(slots)); } catch (e) {}
+      syncLabSlotsUI();
+      if (typeof showToast === 'function') showToast(`Đã lưu Phối khí Pro vào Slot ${i + 1} 💾`);
+    });
+  });
+  document.querySelectorAll('[data-labslot-load]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const i = parseInt(btn.dataset.labslotLoad, 10);
+      const slots = getLabSlots();
+      const s = slots[i];
+      if (!s) { if (typeof showToast === 'function') showToast(`Slot ${i + 1} đang trống — bấm 💾 để lưu`); return; }
+      const cur = Object.assign({}, getLabObj(), s);
+      try { localStorage.setItem(LAB_KEY, JSON.stringify(cur)); } catch (e) {}
+      const prevVals = {}, nextVals = {};
+      LAB_IDS.forEach(([id, k, f]) => {
+        const el = document.getElementById(id), vl = document.getElementById(id + 'Val');
+        if (el && s[k] !== undefined) {
+          prevVals[id] = parseFloat(el.value);
+          nextVals[id] = Number(s[k]);
+          if (vl) vl.textContent = f(s[k]);
+        }
+      });
+      if (typeof window.__animateLabSlidersFromSnapshot === 'function') {
+        window.__animateLabSlidersFromSnapshot(prevVals, nextVals, 280);
+      }
+      if (typeof window.__applyFxLabParams === 'function') window.__applyFxLabParams();
+      if (typeof showToast === 'function') showToast(`Đã nạp Phối khí Pro từ Slot ${i + 1} ✓`);
+    });
+  });
+  syncLabSlotsUI();
+
+  // ---- 2B. Device Profiles (Tai nghe / Loa PC / Bluetooth) ----
+  const DEFAULT_PROFS = {
+    headphone: { eq: [0,0,0,0,0,0,0,0,0,0], label: 'Tai nghe' },
+    speaker:   { eq: [1,1,0,0,1,2,2,1,1,0], label: 'Loa PC' },
+    bluetooth: { eq: [2,2,1,0,0,1,2,3,2,1], label: 'Bluetooth' }
+  };
+  let activeDev = 'headphone';
+  let devProfs = {};
+  try { devProfs = JSON.parse(localStorage.getItem(DEV_KEY) || '{}') || {}; } catch (e) {}
+  if (devProfs._active) activeDev = devProfs._active;
+
+  function syncDevUI() {
+    document.querySelectorAll('.eq-dev-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.devprof === activeDev);
+    });
+  }
+  document.querySelectorAll('.eq-dev-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.devprof;
+      if (!next) return;
+      // Save current EQ into previous device slot
+      if (typeof state !== 'undefined' && Array.isArray(state.eq)) {
+        devProfs[activeDev] = { eq: [...state.eq], autoPreamp: window.__eqAutoPreamp !== false };
+      }
+      activeDev = next;
+      devProfs._active = activeDev;
+      try { localStorage.setItem(DEV_KEY, JSON.stringify(devProfs)); } catch (e) {}
+      syncDevUI();
+      const target = (devProfs[next] && Array.isArray(devProfs[next].eq)) ? devProfs[next].eq : (DEFAULT_PROFS[next]?.eq || [0,0,0,0,0,0,0,0,0,0]);
+      if (typeof window.__animateEqTo === 'function') window.__animateEqTo(target, 260);
+      else if (typeof renderEQ === 'function') { state.eq = [...target]; renderEQ(); applyAudioParams(); }
+      if (typeof showToast === 'function') showToast(`Đã chuyển hồ sơ: ${DEFAULT_PROFS[next]?.label || next} ✓`);
+    });
+  });
+  syncDevUI();
+
+  // ---- 3. Circular Spectrum 3 Styles Pill inside Zen Mode ----
+  const CIRC_STYLES = [['bars','Tia thẳng'],['wave','Sóng mượt'],['dots','Chấm sao']];
+  window.__circSpecStyle = localStorage.getItem(CIRC_STYLE_KEY) || 'bars';
+  const styleBtn = document.createElement('button');
+  styleBtn.type = 'button';
+  styleBtn.className = 'circ-style-pill show';
+  const updateStyleBtnText = () => {
+    const found = CIRC_STYLES.find(x => x[0] === window.__circSpecStyle) || CIRC_STYLES[0];
+    styleBtn.textContent = `◉ Phổ: ${found[1]}`;
+  };
+  updateStyleBtnText();
+  styleBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const idx = CIRC_STYLES.findIndex(x => x[0] === window.__circSpecStyle);
+    window.__circSpecStyle = CIRC_STYLES[(idx + 1) % CIRC_STYLES.length][0];
+    try { localStorage.setItem(CIRC_STYLE_KEY, window.__circSpecStyle); } catch (err) {}
+    updateStyleBtnText();
+    if (typeof showToast === 'function') showToast(`Kiểu vòng phổ: ${CIRC_STYLES.find(x=>x[0]===window.__circSpecStyle)[1]} ✓`);
+  });
+  const zenWrap = document.getElementById('flipClock')?.parentElement || document.body;
+  if (zenWrap) zenWrap.appendChild(styleBtn);
+
+  // ---- 4A. Short Shareable Combo Code (NCT1:...) via In-Page Modal ----
+  let nctMode = 'copy';
+  const getNctModal = () => document.getElementById('nctCodeModal');
+  const closeNctModal = () => getNctModal()?.classList.remove('open');
+  function applyNctCode(raw) {
+    if (!raw || !raw.trim().startsWith('NCT1:')) {
+      if (typeof showToast === 'function') showToast('Mã không hợp lệ (phải bắt đầu bằng NCT1:)');
+      return false;
+    }
+    try {
+      const jsonStr = decodeURIComponent(escape(atob(raw.trim().slice(5))));
+      const p = JSON.parse(jsonStr);
+      if (p.t && typeof selectTexture === 'function') selectTexture(p.t, true);
+      if (p.s && typeof selectSpace === 'function') selectSpace(p.s, true);
+      if (Array.isArray(p.e) && p.e.length === 10) {
+        if (typeof window.__animateEqTo === 'function') window.__animateEqTo(p.e, 260);
+        else { state.eq = [...p.e]; renderEQ(); applyAudioParams(); }
+      }
+      if (p.l && typeof p.l === 'object') {
+        try { localStorage.setItem(LAB_KEY, JSON.stringify(Object.assign({}, getLabObj(), p.l))); } catch (e) {}
+        const prevVals = {}, nextVals = {};
+        LAB_IDS.forEach(([id, k, f]) => {
+          const el = document.getElementById(id), vl = document.getElementById(id + 'Val');
+          if (el && p.l[k] !== undefined) {
+            prevVals[id] = parseFloat(el.value);
+            nextVals[id] = Number(p.l[k]);
+            if (vl) vl.textContent = f(p.l[k]);
+          }
+        });
+        if (typeof window.__animateLabSlidersFromSnapshot === 'function') window.__animateLabSlidersFromSnapshot(prevVals, nextVals, 280);
+        if (typeof window.__applyFxLabParams === 'function') window.__applyFxLabParams();
+      }
+      if (typeof showToast === 'function') showToast('Đã nạp trọn bộ combo NCT1 ✓');
+      return true;
+    } catch (e) {
+      if (typeof showToast === 'function') showToast('Không đọc được mã combo này');
+      return false;
+    }
+  }
+  function openNctModal(mode, value) {
+    nctMode = mode;
+    const m = getNctModal();
+    const inp = document.getElementById('nctCodeInput');
+    const act = document.getElementById('nctCodeActionBtn');
+    const ttl = document.getElementById('nctCodeTitle');
+    if (!m || !inp || !act) return;
+    if (ttl) ttl.textContent = mode === 'copy' ? '📋 Copy mã combo (NCT1)' : '📥 Dán mã combo (NCT1)';
+    act.textContent = mode === 'copy' ? 'Copy mã' : 'Áp dụng';
+    inp.value = value || '';
+    inp.readOnly = (mode === 'copy');
+    m.classList.add('open');
+    setTimeout(() => { inp.focus(); if (mode === 'copy') inp.select(); }, 80);
+  }
+  function copyComboCode() {
+    const payload = {
+      t: state?.textureId || 'original',
+      s: state?.spaceId || 'studio',
+      e: Array.isArray(state?.eq) ? state.eq.map(v => Math.round(v)) : [0,0,0,0,0,0,0,0,0,0],
+      l: getLabObj()
+    };
+    const code = 'NCT1:' + btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(() => {
+        if (typeof showToast === 'function') showToast('Đã copy mã combo NCT1 📋');
+      }).catch(() => openNctModal('copy', code));
+    } else {
+      openNctModal('copy', code);
+    }
+  }
+  function pasteComboCode() {
+    openNctModal('paste', '');
+  }
+  document.getElementById('nctCodeClose')?.addEventListener('click', closeNctModal);
+  document.getElementById('nctCodeCancelBtn')?.addEventListener('click', closeNctModal);
+  getNctModal()?.addEventListener('click', (e) => { if (e.target === getNctModal()) closeNctModal(); });
+  document.getElementById('nctCodeActionBtn')?.addEventListener('click', () => {
+    const inp = document.getElementById('nctCodeInput');
+    if (!inp) return;
+    if (nctMode === 'copy') {
+      inp.select();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(inp.value).catch(() => {});
+      }
+      if (typeof showToast === 'function') showToast('Đã copy mã combo NCT1 📋');
+      closeNctModal();
+    } else {
+      if (applyNctCode(inp.value)) closeNctModal();
+    }
+  });
+  document.getElementById('labCopyCodeBtn')?.addEventListener('click', copyComboCode);
+  document.getElementById('labPasteCodeBtn')?.addEventListener('click', pasteComboCode);
+
+  // ---- 4B. Quick Storage & Lyrics Health Badge ----
+  document.getElementById('eqHealthBtn')?.addEventListener('click', async () => {
+    let mb = '?';
+    try {
+      if (navigator.storage && navigator.storage.estimate) {
+        const est = await navigator.storage.estimate();
+        mb = ((est.usage || 0) / (1024 * 1024)).toFixed(1) + ' MB';
+      }
+    } catch (e) {}
+    const total = (typeof library !== 'undefined' && Array.isArray(library)) ? library.length : 0;
+    const withLrc = (typeof library !== 'undefined' && Array.isArray(library))
+      ? library.filter(tr => tr && ((tr.lrc && tr.lrc.length > 0) || (Array.isArray(tr.lyrics) && tr.lyrics.length > 0))).length
+      : 0;
+    if (typeof showToast === 'function') {
+      showToast(`Bộ nhớ: ${mb} • Thư viện: ${total} bài (${withLrc} bài có lời .lrc)`);
+    }
+  });
+
+  // ---- 5. Splash Screen Toggle (Mobile & iPad) ----
+  const spBtn = document.getElementById('splashToggleBtn');
+  const syncSpBtn = () => {
+    const on = localStorage.getItem(SPLASH_KEY) !== '0';
+    if (spBtn) spBtn.textContent = on ? '🚀 Splash: BẬT' : '🚀 Splash: TẮT';
+  };
+  syncSpBtn();
+  spBtn?.addEventListener('click', () => {
+    const cur = localStorage.getItem(SPLASH_KEY) !== '0';
+    try { localStorage.setItem(SPLASH_KEY, cur ? '0' : '1'); } catch (e) {}
+    syncSpBtn();
+    if (typeof showToast === 'function') showToast(!cur ? 'Đã bật Splash cho điện thoại & iPad 🚀' : 'Đã tắt Splash (mở thẳng Studio)');
+  });
+})();
+</script>
+
+
+<script>
+/* ===== V100: DYNAMIC SIDE EQ ROOM DETECTOR ===== */
+(function() {
+  // V101: Always measure against true viewport/overlay width (never wrap's own shrinking width!)
+  function updateSideEqRoom() {
+    const wrap = document.getElementById('stageCoverWrap');
+    const cover = document.getElementById('stageCover');
+    if (!wrap || !cover) return;
+    if (!document.body.classList.contains('art-stage-open')) return;
+    const cRect = cover.getBoundingClientRect();
+    if (cRect.width <= 0) return;
+    const overlay = document.getElementById('artStageOverlay');
+    const isVert = overlay && overlay.classList.contains('layout-vertical');
+    const containerW = (isVert || window.innerWidth <= 1180)
+      ? window.innerWidth
+      : (wrap.parentElement?.getBoundingClientRect().width || window.innerWidth);
+    const freePerSide = (containerW - cRect.width) / 2;
+    const isHidden = wrap.classList.contains('no-side-room');
+    // Hysteresis prevents flicker: hide below 46px, show back at >= 52px
+    if (!isHidden && freePerSide < 46) wrap.classList.add('no-side-room');
+    else if (isHidden && freePerSide >= 52) wrap.classList.remove('no-side-room');
+  }
+  window.__updateSideEqRoom = updateSideEqRoom;
+  let _sideEqResizeTimer = null;
+  window.addEventListener('resize', () => {
+    requestAnimationFrame(updateSideEqRoom);
+    clearTimeout(_sideEqResizeTimer);
+    _sideEqResizeTimer = setTimeout(updateSideEqRoom, 120);
+  }, { passive: true });
+  // Watch cover size changes (style switch, layout switch, orientation change)
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(() => requestAnimationFrame(updateSideEqRoom));
+    const attach = () => {
+      const c = document.getElementById('stageCover');
+      const w = document.getElementById('stageCoverWrap');
+      if (c) ro.observe(c);
+      if (w) ro.observe(w);
+    };
+    attach();
+  }
+  // Also re-check shortly after clicking any Art Stage toolbar button or opening Art Stage
+  document.addEventListener('click', (e) => {
+    if (e.target.closest && e.target.closest('.art-stage-btn, #artStageBtn, #stageVisualBtn, #stageLayoutHorizBtn')) {
+      setTimeout(updateSideEqRoom, 80);
+      setTimeout(updateSideEqRoom, 420);
+    }
+  });
+  setTimeout(updateSideEqRoom, 200);
+})();
+</script>
+
 </body>
 </html>
