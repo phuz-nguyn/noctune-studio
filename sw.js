@@ -1,4 +1,4 @@
-const CACHE_NAME = 'noctune-studio-v158';
+const CACHE_NAME = 'noctune-studio-v160';
 const ASSETS = [
   './',
   './index.html',

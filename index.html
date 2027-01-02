@@ -13958,6 +13958,155 @@ body.zen-active .zen-l-next {
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.88) !important;
 }
 
+
+/* ===== V159: MOBILE ANTI-LAG + CLEAN CENTER ZEN LAYOUT (<= 900px) ===== */
+html.is-mobile-os .glass,
+html.is-mobile-os .top-pill,
+html.is-mobile-os .scene-pill,
+html.is-mobile-os .scene-bar,
+html.is-mobile-os .flip-clock,
+html.is-mobile-os .zen-lyric-banner {
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+}
+@media (max-width: 900px) {
+  body.zen-active .flip-clock-hint {
+    display: none !important; /* V159: stop overlapping active Zen lyric line on phones */
+  }
+  body.zen-active .flip-date.show {
+    margin-top: 8px !important;
+    margin-bottom: 4px !important;
+    font-size: 11.5px !important;
+    letter-spacing: 1.4px !important;
+  }
+  body.zen-active .flip-clock.show {
+    transform: scale(0.76) !important;
+    transform-origin: center top !important;
+    margin-bottom: -10px !important;
+  }
+  body.zen-active .zen-lyric-banner.show {
+    width: min(94vw, 520px) !important;
+    padding: 12px 16px !important;
+    gap: 7px !important;
+    margin-top: 4px !important;
+    margin-bottom: 8px !important;
+    border-radius: 18px !important;
+  }
+  body.zen-active .zen-lyric-banner .zen-l-cur {
+    font-size: clamp(16.5px, 4.4vw, 20px) !important;
+    line-height: 1.38 !important;
+  }
+  body.zen-active .zen-lyric-banner .zen-l-prev,
+  body.zen-active .zen-lyric-banner .zen-l-next {
+    font-size: clamp(12px, 3.2vw, 13.5px) !important;
+    line-height: 1.35 !important;
+    opacity: 0.72 !important;
+  }
+  body.zen-active .scene-bar,
+  body.zen-active #sceneBar {
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+  }
+}
+
+/* ===== V160: SMOOTH COLLAPSE TOGGLE FOR TOP (.top-actions/.scene-switcher) & BOTTOM (.ab-controls/.bar-right) ===== */
+.chrome-fold-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-left: 2px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(248, 241, 223, 0.85);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.chrome-fold-btn:hover {
+  background: rgba(237, 208, 116, 0.16);
+  border-color: rgba(237, 208, 116, 0.45);
+  color: #f6dc9b;
+}
+.chrome-fold-btn .cfb-ico {
+  display: inline-block;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.chrome-compact .chrome-fold-btn {
+  background: rgba(237, 208, 116, 0.18);
+  border-color: rgba(237, 208, 116, 0.55);
+  color: #f6dc9b;
+  box-shadow: 0 0 10px rgba(237, 208, 116, 0.25);
+}
+body.chrome-compact .chrome-fold-btn .cfb-ico {
+  transform: rotate(180deg);
+}
+
+/* Smooth GPU-friendly transitions on the 4 circled chrome strips */
+.top-bar .scene-switcher,
+.top-bar .top-actions,
+.player-bar .ab-controls,
+.player-bar .bar-right {
+  transition: max-height 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              margin 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              padding 0.38s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transform-origin: center top;
+  max-height: 160px;
+}
+.player-bar .ab-controls,
+.player-bar .bar-right {
+  transform-origin: center bottom;
+}
+
+body.chrome-compact .top-bar .scene-switcher,
+body.chrome-compact .top-bar .top-actions {
+  max-height: 0 !important;
+  opacity: 0 !important;
+  transform: translateY(-10px) scale(0.98) !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border-width: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+body.chrome-compact .player-bar .ab-controls,
+body.chrome-compact .player-bar .bar-right {
+  max-height: 0 !important;
+  opacity: 0 !important;
+  transform: translateY(10px) scale(0.98) !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border-width: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+body.chrome-compact .top-bar {
+  gap: 0 !important;
+  padding-bottom: 6px !important;
+}
+body.chrome-compact .player-bar {
+  row-gap: 4px !important;
+}
+@media (max-width: 900px) {
+  body.chrome-compact.zen-active .flip-clock.show {
+    transform: scale(0.86) !important;
+    margin-bottom: 0 !important;
+  }
+}
 </style>
 
 </head>
@@ -14269,6 +14418,7 @@ body.zen-active .zen-l-next {
       <span class="noctune-wordmark">Noctune</span>
       <span class="noctune-sub">Studio</span>
       <div class="beat-dot" id="beatDot" title="Nhịp nhạc live"></div>
+      <button type="button" class="chrome-fold-btn" id="chromeFoldBtn" title="Ẩn / Hiện thanh công cụ trên &amp; dưới" aria-label="Ẩn hiện thanh công cụ" aria-expanded="true"><span class="cfb-ico">▾</span></button>
       <span class="active-scene-tag" id="presetBadge">Nguyên bản • Trung tâm thương mại</span>
     </div>
 
@@ -15848,7 +15998,7 @@ function initAudioEngine() {
 
   // Dry / Early Reflections / Reverb
   dryGain = audioCtx.createGain();
-  dryGain.gain.value = 0.72;
+  dryGain.gain.value = 0.88; // V159: louder clean dry signal (+1.7 dB)
   merger.connect(dryGain);
 
   earlyGain = audioCtx.createGain();
@@ -15881,11 +16031,11 @@ function initAudioEngine() {
   // Compressor / Limiter (clean peak protection without squashing loudness)
   limiterNode = audioCtx.createDynamicsCompressor();
   // V112: Ultra-transparent soft limiter — zero beat ducking, zero vocal choking, zero LF rattle
-  limiterNode.threshold.value = -1.0;
+  limiterNode.threshold.value = -0.6; // V159: cleaner loudness ceiling
   limiterNode.knee.value = 18;
   limiterNode.ratio.value = 4;
   limiterNode.attack.value = 0.015;
-  limiterNode.release.value = 0.28;
+  limiterNode.release.value = 0.22; // V159: smoother release, less pump/buzz
 
   masterFadeGain = audioCtx.createGain();
   masterFadeGain.gain.value = 1;
@@ -15929,7 +16079,7 @@ function initAudioEngine() {
   dataArray = new Uint8Array(analyser.frequencyBinCount);
 
   autoHeadroomGain = audioCtx.createGain();
-  autoHeadroomGain.gain.value = 0.76;
+  autoHeadroomGain.gain.value = 0.94; // V159: less quiet cut at 100% (+1.8 dB)
   dryGain.connect(autoHeadroomGain);
   earlyGain.connect(autoHeadroomGain);
   wetGain.connect(autoHeadroomGain);
@@ -21156,7 +21306,10 @@ let smoothBass = 0, smoothMid = 0, smoothTreble = 0;
 
 function animate(nowTs) {
   requestAnimationFrame(animate);
+  if (document.hidden) return; // V159: skip GPU/canvas work when hidden so audio stays glitch-free
   const now = nowTs || performance.now();
+  const _isLightMode = document.documentElement.classList.contains('is-mobile-os') || window.innerWidth <= 900;
+  if (_isLightMode && (now - lastFrameTs) < 34) return; // V159: cap ~28fps on mobile/LDPlayer to reduce lag & crackle
   const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTs) / 1000));
   lastFrameTs = now;
   animTime += dt;
@@ -31891,6 +32044,34 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       window.addEventListener('pointerdown', tryLock, { once: true, passive: true });
       window.addEventListener('fullscreenchange', tryLock, { passive: true });
     }
+  } catch (e) {}
+})();
+</script>
+
+<script>
+// V160: Smooth collapse/expand toggle for top & bottom secondary chrome strips
+(() => {
+  try {
+    const KEY = 'noctune_chrome_compact_v1';
+    const btn = document.getElementById('chromeFoldBtn');
+    if (!btn) return;
+    const applyState = (compact) => {
+      document.body.classList.toggle('chrome-compact', !!compact);
+      btn.setAttribute('aria-expanded', compact ? 'false' : 'true');
+      btn.title = compact ? 'Hiện thanh công cụ trên & dưới' : 'Ẩn thanh công cụ trên & dưới';
+    };
+    const saved = localStorage.getItem(KEY) === '1';
+    applyState(saved);
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const next = !document.body.classList.contains('chrome-compact');
+      applyState(next);
+      try { localStorage.setItem(KEY, next ? '1' : '0'); } catch (_) {}
+      setTimeout(() => {
+        try { window.__refreshNpMarquees?.(); } catch (_) {}
+        try { window.__updateSideEqRoom?.(); } catch (_) {}
+      }, 400);
+    });
   } catch (e) {}
 })();
 </script>
