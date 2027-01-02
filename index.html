@@ -13783,6 +13783,12 @@ body.auto-perf-lite .playlist-panel {
     display: flex !important;
   }
 }
+/* V158: Also lock Android/iOS emulators (e.g. LDPlayer with PC mouse) in landscape — real PC untouched */
+@media (orientation: landscape) {
+  html.is-mobile-os #portraitLockOverlay {
+    display: flex !important;
+  }
+}
 
 /* ===== V148: LESS INTRUSIVE QUICK-JUMP PILL (FIX OVERLAP IN FLOW & PASSPORT) ===== */
 .quick-jump-pill {
@@ -31864,6 +31870,29 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     } catch (e) {}
   });
 }
+</script>
+
+<script>
+// V158: Hard portrait lock on Android/iOS (including LDPlayer/emulators with PC mouse) — PC Windows/Mac untouched
+(() => {
+  try {
+    const ua = navigator.userAgent || '';
+    const isMobileOs = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (isMobileOs) {
+      document.documentElement.classList.add('is-mobile-os');
+      const tryLock = () => {
+        try {
+          if (screen.orientation && typeof screen.orientation.lock === 'function') {
+            screen.orientation.lock('portrait').catch(() => {});
+          }
+        } catch (e) {}
+      };
+      tryLock();
+      window.addEventListener('pointerdown', tryLock, { once: true, passive: true });
+      window.addEventListener('fullscreenchange', tryLock, { passive: true });
+    }
+  } catch (e) {}
+})();
 </script>
 
 </body>
