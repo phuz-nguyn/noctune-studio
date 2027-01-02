@@ -1,4 +1,4 @@
-const CACHE_NAME = 'noctune-studio-v155';
+const CACHE_NAME = 'noctune-studio-v157';
 const ASSETS = [
   './',
   './index.html',
@@ -6,7 +6,17 @@ const ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './demo/demo-cover.jpg',
-  './demo/demo.lrc'
+  './demo/demo.lrc',
+  './demo/dao-nay-cover.jpg',
+  './demo/dao-nay.lrc',
+  './demo/doi-khi-cover.jpg',
+  './demo/doi-khi.lrc',
+  './demo/is-there-someone-else-cover.jpg',
+  './demo/is-there-someone-else.lrc',
+  './demo/my-only-vice-cover.jpg',
+  './demo/my-only-vice.lrc',
+  './demo/reminder-cover.jpg',
+  './demo/reminder.lrc',
 ];
 
 self.addEventListener('install', (event) => {
